@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Steven Moran · Warp Works Lab">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:site_name" content="Warp Works Lab">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="wwl/favicon.svg" type="image/svg+xml" />
+<title>PDF to CGM — Warp Works Lab</title>
+<link rel="stylesheet" href="wwl-theme.css" />
+<link rel="stylesheet" href="../wwl-suite.css">
+<link rel="stylesheet" href="wwl-cgm.css">
+</head>
+<body class="wwl-tool ww-theme ww-suite" data-tool="cgm">
+<header class="wwl-header">
+  <div class="wwl-brand">
+    <a class="wwl-logo wwl-desktop-logo" href="/">
+      <img class="wwl-lockup ww-logo-light" src="wwl/header-lockup-ink.svg" width="1444" height="480" alt="Warp Works Lab">
+      <img class="wwl-lockup ww-logo-dark" src="wwl/header-lockup-white.svg" width="1444" height="480" alt="Warp Works Lab">
+    </a>
+    <a class="wwl-logo wwl-mobile-logo" href="/">
+      <img class="wwl-wordmark ww-logo-light" src="wwl/wordmark-ink.svg" width="1032" height="499" alt="Warp Works Lab">
+      <img class="wwl-wordmark ww-logo-dark" src="wwl/wordmark-white.svg" width="1032" height="499" alt="Warp Works Lab">
+    </a>
+    <span class="wwl-tool-name">PDF to CGM</span>
+  </div>
+  <nav class="wwl-nav" aria-label="Warp Works Lab"><details class="wwl-tools-menu" open><summary>Tools</summary><a href="/tools/pdf-3d-extractor/">3D PDF Extractor</a><a href="/tools/image-to-dxf/">Image to DXF</a><a href="/tools/pdf-to-cgm/" aria-current="page">PDF to CGM</a></details><a href="/engineering/#tools" data-nav="tools-return">Custom engineering tools</a></nav>
+</header>
+<div class="wwl-scanstrip" aria-hidden="true"></div>
+<aside class="wwl-tools-license" aria-label="Usage terms"><span>Free for personal use. Commercial use requires a license. Contact <a href="mailto:hello@warpworkslab.com">hello@warpworkslab.com</a> for licensing.</span> <a class="ww-license-more" href="/engineering/#tool-license">Read license terms</a></aside>
+
+
+<div id="cgm-original-actions" hidden>
+<button id="btnLoadSample" type="button">Load sample drawing</button>
+<button id="btnDownloadText" type="button">Download clear-text CGM</button>
+<button id="btnDownloadBinary" type="button"><span>Download binary CGM</span></button>
+</div>
+<section class="drop-strip">
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="fileInput" accept=".pdf,application/pdf" style="display:none" />
+    <div class="dz-left">
+      <div class="dz-icon">PDF</div>
+      <div class="dz-meta">
+        <div class="dz-title" id="fileNameLabel">No file loaded</div>
+        <div class="dz-hint" id="fileMetaLabel"></div>
+      </div>
+    </div>
+    <button class="btn btn-sm" type="button">Browse PDF…</button>
+  </div>
+
+  <div class="options-bar">
+    <div class="opt-group">
+      <label class="opt-label" for="selProfile">CGM Profile / Target</label>
+      <select id="selProfile">
+        <option value="nx_v1" selected>Siemens NX / CAD (Binary v1 Polylines)</option>
+        <option value="webcgm_v3">WebCGM 2.0 / S1000D (Binary v3 Bezier)</option>
+        <option value="cleartext">ISO 8632-4 Clear Text (ASCII)</option>
+      </select>
+    </div>
+
+    <div class="opt-group">
+      <label class="opt-label" for="selMode">Geometry Mode</label>
+      <select id="selMode">
+        <option value="vector" selected>Vector Paths + Text (CAD Native)</option>
+        <option value="hybrid">Hybrid (Vector + Raster Fallback)</option>
+        <option value="raster">Full Page Raster (CELLARRAY Bitmap)</option>
+      </select>
+    </div>
+
+    <div class="opt-group">
+      <label class="opt-label" for="selTextMode">Text Handling</label>
+      <select id="selTextMode">
+        <option value="auto" selected>Auto (Skip Duplicate if Vectorized)</option>
+        <option value="none">Vector Paths Only (Ignore Text Layer)</option>
+        <option value="stroke">Force Stroke Text (1:1 Source Size)</option>
+        <option value="native">Native CGM TEXT (1:1 Source Size)</option>
+      </select>
+    </div>
+
+    <div class="opt-group">
+      <label class="opt-label" for="selScope">Page Scope</label>
+      <select id="selScope">
+        <option value="current" selected>Current Page Only</option>
+        <option value="all">All Pages (Multi-Picture CGM)</option>
+      </select>
+    </div>
+
+    <div class="opt-group">
+      <label class="opt-label" for="selTolerance">Curve Tolerance / Color</label>
+      <select id="selTolerance">
+        <option value="0.08_color" selected>0.08 mm Fine · Full RGB</option>
+        <option value="0.03_color">0.03 mm Ultra · Full RGB</option>
+        <option value="0.25_color">0.25 mm Fast · Full RGB</option>
+        <option value="0.08_mono">0.08 mm Fine · Monochrome CAD</option>
+      </select>
+    </div>
+
+    <div class="opt-group">
+      <label class="opt-label" for="inpTargetWidth">Target Width (px) <span id="lblTargetAspect" style="color:var(--cyan);font-weight:600;text-transform:none;"></span></label>
+      <input type="number" id="inpTargetWidth" min="50" max="100000" step="50" placeholder="Auto (1:1)" title="Set target CGM width in pixels; height scales automatically to keep the original aspect ratio" />
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat-pills">
+    <span class="pill pill-idle" id="statusBadge">○ NO OUTPUT YET</span>
+    <span class="pill">File Size: <strong id="statBytes">—</strong></span>
+    <span class="pill">Polylines: <strong id="statLines">0</strong></span>
+    <span class="pill">Polygons: <strong id="statPolys">0</strong></span>
+    <span class="pill">Beziers: <strong id="statBeziers">0</strong></span>
+    <span class="pill">Text Runs: <strong id="statTexts">0</strong></span>
+    <span class="pill">Vertices: <strong id="statVerts">0</strong></span>
+    <span class="pill">VDC Extent: <strong id="statExtent">—</strong></span>
+  </div>
+  <div class="page-nav">
+    <button class="btn btn-sm" id="btnPrevPage">Previous</button>
+    <span id="pageIndicator">Page — / —</span>
+    <button class="btn btn-sm" id="btnNextPage">Next</button>
+  </div>
+</div>
+
+<main class="workbench">
+  <section class="pane">
+    <div class="pane-head">
+      <div class="pane-title">
+        <span class="dot"></span>
+        <span>Source PDF</span>
+      </div>
+      <div class="pane-tools">
+        <span id="pdfDimLabel"></span>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="pdfCanvas" class="preview-canvas" width="842" height="595"></canvas>
+      <div class="coord-badge" id="pdfCoordBadge">Cursor: — mm</div>
+    </div>
+  </section>
+
+  <section class="pane">
+    <div class="pane-head">
+      <div class="pane-title">
+        <span class="dot cgm"></span>
+        <span>CGM output (decoded)</span>
+      </div>
+      <div class="pane-tools">
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="chkBlueprint" /> Brand preview
+        </label>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-left:8px;">
+          <input type="checkbox" id="chkNodes" /> Show Vertices
+        </label>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="cgmCanvas" class="preview-canvas" width="842" height="595"></canvas>
+      <div class="coord-badge" id="cgmCoordBadge">VDC: —</div>
+    </div>
+  </section>
+</main>
+
+<section class="inspector">
+  <div class="inspector-head">
+    <div class="tabs">
+      <button class="tab active" data-tab="commands" id="tabCommands">ISO 8632 Command Trace (Clear-Text / Decoded)</button>
+      <button class="tab" data-tab="hex" id="tabHex">Binary CGM Hex Dump (ISO 8632-3)</button>
+      <button class="tab" data-tab="summary" id="tabSummary">CAD Import Compatibility Notes</button>
+    </div>
+    <div class="legend-row">
+      <span>POLYLINE</span>
+      <span>POLYGON</span>
+      <span>POLYBEZIER</span>
+      <span>TEXT / STROKE</span>
+    </div>
+  </div>
+  <pre class="inspector-body" id="inspectorContent">No file loaded.</pre>
+</section>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="sample-pdf-b64.js"></script>
+<script src="app.js"></script>
+<aside class="wwl-disclaimer" aria-label="Disclaimer">
+  <div class="wwl-disclaimer-text"><p>Free to use, provided as is. Steven Moran · Warp Works Lab makes no warranties of any kind, express or implied, including that these tools or guides are accurate, complete, error-free or fit for any particular purpose. You use them at your own risk. To the fullest extent the law allows, Steven Moran · Warp Works Lab isn't liable for any damage, injury, loss or cost that comes from using them, from how you use them, or from anything you make with them.</p><p>Always check the output. Converted and traced files can have errors in dimensions, scale, geometry and tolerances. Verify every file in your own CAD software before you machine, print, cut or manufacture anything. You're responsible for confirming it's right.</p></div>
+</aside>
+<footer class="wwl-footer">
+  <strong>BUILD · CREATE · MAKE</strong>
+  <div class="wwl-footer-meta"><p>© 2026 Steven Moran · Warp Works Lab</p><a href="THIRD_PARTY.md">Third-party licenses</a><a href="/">warpworkslab.com</a></div>
+  <p class="wwl-footer-legal">Custom engineering tools and guides are provided as is, without warranty. Use at your own risk. © Steven Moran · Warp Works Lab.</p>
+</footer>
+<script src="../wwl-suite.js" defer></script>
+<script src="wwl-cgm.js" defer></script>
+</body>
+</html>

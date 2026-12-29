@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-legal-review="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <!-- Warp Works Lab v0.5.0 -->
   <meta name="version" content="0.5.0">
   <meta name="referrer" content="no-referrer">
   <title>Warp Works Lab — Coming soon</title>
@@ -41,13 +40,37 @@
   <link rel="preload" href="/assets/fonts/chakrapetch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/merch.css">
+  <link rel="stylesheet" href="/assets/ia.css">
   <script src="/assets/main.js" defer></script>
+  <script src="/assets/nav.js" defer></script>
 </head>
-<body>
+<body class="home opt-b">
   <a class="skip-link" href="#message">Skip to content</a>
+  <nav class="topnav" aria-label="Sections">
+      <a class="nav-brand nav-brand-home" href="/"><picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/wordmark-white.svg">
+            <img src="/assets/brand/wordmark-ink.svg" width="1032" height="499" alt="Warp Works Lab home">
+          </picture></a>
+    <div class="nav-scroll">
+      <ul class="nav-list">
+        <li><a href="/3d-printing/">3D printing</a></li>
+        <li><a href="/engineering/">Engineering</a></li>
+        <li><a href="/shop/">Shop</a></li>
+      </ul>
+    </div>
+    <details class="phone-menu">
+      <summary><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
+      <ul class="phone-list">
+        <li><a class="phone-main" href="/3d-printing/">3D printing</a></li>
+        <li><a class="phone-main" href="/engineering/">Engineering</a></li>
+        <li><a class="phone-main" href="/shop/">Shop</a></li>
+      </ul>
+    </details>
+  </nav>
   <div class="page">
     <main class="site-main">
-    <div class="stage">
+<div class="stage">
       <header class="brand-area">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/wordmark-white.svg">
@@ -70,104 +93,52 @@
       </div>
 
       <section class="message" id="message" aria-labelledby="coming" tabindex="-1">
-        <!-- Copy: edit the headline and subline here. -->
         <div class="copy">
           <h1 id="coming" class="headline"><span class="line">Built in the lab.</span> <span class="line">Coming soon<span class="period">.</span></span></h1>
           <p class="hint">Design, engineering, and&nbsp;fabrication.</p>
           <p class="contact">Say&nbsp;hello: <a href="mailto:hello@warpworkslab.com">hello@warpworkslab.com</a></p>
         </div>
-        <!-- End copy -->
       </section>
     </div>
 
-    <section class="offerings" id="products" aria-labelledby="products-heading">
-      <div class="offerings-inner">
-        <p class="offerings-eyebrow">3D PRINTS</p>
-        <h2 id="products-heading">Printed in the lab.</h2>
-        <p class="offerings-intro">Useful things for the desk and the bench, printed to order in Western New York.</p>
-        <p class="contact" id="local-pickup">Local to Western New York? Ask about pickup: <a href="mailto:hello@warpworkslab.com">hello@warpworkslab.com</a></p>
-        <ul class="product-list">
-          <li class="product-card product-card-lead">
-            <p class="status"><span class="status-mark" aria-hidden="true"></span>Coming soon</p>
-            <h3>Desk Kit</h3>
-            <p>The lab's starter set: a raised patch badge, a scanline wordmark plaque, a fastener and drill ID plate, and cable clips with a pen holder. Four parts, one box.</p>
-          </li>
-          <li class="product-card">
-            <p class="status"><span class="status-mark" aria-hidden="true"></span>Coming soon</p>
-            <h3>Patch badge</h3>
-            <p>The round Warp Works Lab patch, raised in 3D. Plain, or with BUILD · CREATE · MAKE. 80 mm across.</p>
-          </li>
-          <li class="product-card">
-            <p class="status"><span class="status-mark" aria-hidden="true"></span>Coming soon</p>
-            <h3>Wordmark plaque</h3>
-            <p>The scanline WARP / WORKS LAB wordmark as a raised plaque for a desk, shelf, or toolbox. 80 × 48 mm.</p>
-          </li>
-          <li class="product-card">
-            <p class="status"><span class="status-mark" aria-hidden="true"></span>Coming soon</p>
-            <h3>Drawer bins</h3>
-            <p>Modular bins with labels to keep hardware and electronics sorted. Printed in tough PETG.</p>
-          </li>
-          <li class="product-card">
-            <p class="status"><span class="status-mark" aria-hidden="true"></span>Coming soon</p>
-            <h3>Phone &amp; tablet stand</h3>
-            <p>A clean desk stand with a pass-through for the charging cable.</p>
-          </li>
-        </ul>
+    <section class="story" id="story" aria-labelledby="story-heading">
+      <div class="ia-wrap story-text">
+        <p class="eyebrow">IN THE LAB</p>
+        <h2 id="story-heading">A few things are taking shape here.</h2>
+        <p>Have a part you need printed? Our <a href="/3d-printing/">3D printing service</a> works from a file, a sketch, or a broken part.</p>
+        <p>Need help with a design, or want to try building something? <a href="/engineering/">Engineering &amp; Design</a> offers design services and tools for CAD files, plus DIY builds you can make yourself or get as assembled kits.</p>
+        <p>Looking for something to keep or give? Visit the <a href="/shop/">Shop</a> for 3D prints for your desk and workbench, as well as Lab gear like our tee and mug.</p>
       </div>
     </section>
-
-    <section class="offerings service" id="printing-service" aria-labelledby="service-heading">
-      <div class="offerings-inner service-layout">
-        <div>
-          <p class="offerings-eyebrow">SERVICE</p>
-          <h2 id="service-heading">Have something you need made?</h2>
-          <p class="status service-status"><span class="status-mark" aria-hidden="true"></span>3D printing service — coming soon</p>
-          <p class="offerings-intro">Send a file, a sketch, or a broken part. We'll help design it, print it, and get it right.</p>
-        </div>
-        <div class="service-details">
-          <ul class="service-list">
-            <li>Print from your file — STL, 3MF, OBJ, or STEP.</li>
-            <li>Design plus print — from a sketch, drawing, or photos to a finished part.</li>
-            <li>Replacement parts — knobs, clips, brackets, and caps that are hard to find.</li>
-            <li>Prototypes and small batches — fit-checked before the run.</li>
-          </ul>
-          <p class="service-contact">Quotes open soon. Until then, say hello: <a href="mailto:hello@warpworkslab.com">hello@warpworkslab.com</a></p>
-          <p class="contact" id="service-pickup">Local jobs can skip shipping. Ask about pickup.</p>
-          <p class="contact" id="community-pricing">Schools, nonprofits, and community events: <a href="mailto:hello@warpworkslab.com">ask about community pricing</a>.</p>
-        </div>
-      </div>
+    <section class="chapters" aria-label="Sections">
+      <ul class="ia-wrap chapter-list">
+        <li class="chapter"><a class="chapter-link" href="/3d-printing/">
+          <span class="tag">Coming soon</span>
+          <span class="chapter-name">3D printing service</span>
+          <span class="chapter-line">Send a file, a sketch, or a broken part. We'll help design it, print it, and get it right.</span>
+          <span class="chapter-go">See the service<span class="arrow" aria-hidden="true">→</span></span>
+        </a></li>
+        <li class="chapter chapter-ink"><a class="chapter-link" href="/engineering/">
+          <span class="tag">Coming soon</span>
+          <span class="chapter-name">Engineering &amp; Design</span>
+          <span class="chapter-line">Get help designing a part, try our CAD tools, or start a DIY build of your own.</span>
+          <span class="chapter-go">See Engineering &amp; Design<span class="arrow" aria-hidden="true">→</span></span>
+        </a></li>
+        <li class="chapter"><a class="chapter-link" href="/shop/">
+          <span class="tag">Coming soon</span>
+          <span class="chapter-name">Shop</span>
+          <span class="chapter-line">3D prints for your desk and workbench, plus Lab gear with the Warp Works Lab marks.</span>
+          <span class="chapter-go">See Shop<span class="arrow" aria-hidden="true">→</span></span>
+        </a></li>
+      </ul>
     </section>
-
-    <!-- Removable merch block: delete this entire section to remove it. -->
-    <section id="merch" aria-labelledby="merch-heading">
-      <link rel="stylesheet" href="/assets/merch.css">
-      <div class="merch-inner">
-        <p class="merch-eyebrow">LAB GEAR</p>
-        <h2 id="merch-heading">Wear the lab.</h2>
-        <p class="merch-intro">The Warp Works Lab marks on everyday gear.</p>
-        <ul class="merch-list">
-          <li class="merch-card">
-            <p class="merch-status"><span aria-hidden="true"></span>Coming soon</p>
-            <h3>Lab tee</h3>
-            <p>The round Warp Works Lab patch on a soft everyday tee. Ink on white, or white on ink.</p>
-          </li>
-          <li class="merch-card">
-            <p class="merch-status"><span aria-hidden="true"></span>Coming soon</p>
-            <h3>Lab mug</h3>
-            <p>The scanline wordmark on a mug for the bench or the desk.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-    <!-- End removable merch block. -->
-
     </main>
-
     <footer class="footer">
       <p class="tagline">BUILD · CREATE · MAKE</p>
       <div class="footer-meta">
         <p>© 2026 Warp Works Lab</p>
       </div>
+      <p class="footer-disclaimer" data-legal-review>Custom engineering tools and guides are provided as is, without warranty. Use at your own risk. © Steven Moran · Warp Works Lab.</p>
     </footer>
   </div>
 </body>

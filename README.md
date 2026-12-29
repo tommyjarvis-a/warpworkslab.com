@@ -30,7 +30,7 @@ Open http://127.0.0.1:8766/. Any static web server also works, for example `pyth
 
 ```sh
 python3 tests/test_site.py
-python3 tests/test_site.py --shots shots/draft-NN
+python3 tests/test_site.py --shots <shots-folder>
 gitleaks detect --source . --no-banner
 ```
 
@@ -45,3 +45,11 @@ The browser tests use Python Playwright and Google Chrome.
 ## Install
 
 After visiting the published site in Safari, choose **Share → Add to Home Screen**. Other browsers offer an Install or Add to Home Screen option. The page works offline after the first complete visit.
+
+## ESP32-S3 build guide
+
+The build guide is under Engineering & Design at `/engineering/esp32-rgb-bridge/` and is listed in the sitemap.
+
+## Custom engineering tools
+
+The hosted tools are at `/tools/pdf-3d-extractor/`, `/tools/image-to-dxf/` and `/tools/pdf-to-cgm/`. `/tools/` redirects to `/engineering/#tools`. The tool pages are marked noindex and are not in the sitemap.

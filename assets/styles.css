@@ -778,3 +778,27 @@ img { height: auto; }
 @media (min-width: 1001px) {
   .not-found-page .brand-area { padding-top: 60px; }
 }
+
+/* Projects line on the homepage. */
+.home-projects { padding: 22px var(--gutter); border-top: 1px solid var(--line); font-size: 16px; color: var(--subline); }
+.home-projects p { width: 100%; max-width: 1440px; margin-inline: auto; }
+.home-projects a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--subline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  border-radius: 2px;
+  display: inline-block;
+  padding-block: 6px;
+}
+.home-projects a:hover { color: var(--ink); background: var(--amber); text-decoration-color: var(--ink); }
+.home-projects a:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+@media (prefers-color-scheme: dark) {
+  .home-projects a:focus-visible { outline-color: var(--amber); }
+}
+@media (min-width: 1001px) {
+  .home-projects { padding-inline: clamp(36px, 3.6vw, 60px); }
+}
+.footer { flex-wrap: wrap; }
+.footer-disclaimer { flex: 0 0 100%; margin: 4px 0 0; color: var(--fg); font-size: 13px; line-height: 1.5; }

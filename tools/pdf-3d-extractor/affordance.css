@@ -1,0 +1,103 @@
+/*
+ * affordance.css — "what can I click?" pass for pdf-3d-extractor (the simple-mode.js UI; the only UI since 1.7.0).
+ *
+ * Goal: interactive things look like controls, information looks like information.
+ * Layout-neutral by construction: no width/height/padding/margin/border-width/gap changes (only colours,
+ * border colours, backgrounds, cursors, outlines, inset box-shadows).
+ *
+ * Integration: <link rel="stylesheet" href="affordance.css" /> in <head>, BEFORE simple-mode.css.
+ *
+ * Which list rows are really clickable (checked in app.js):
+ *   .part-item   -> click selects/highlights the part; .part-eye shows / hides it        => INTERACTIVE
+ *   .stream-item -> click calls activateStream(idx)                                    => INTERACTIVE
+ *   #attachList button[data-att] ("Save")                                              => INTERACTIVE (button only)
+ *   .tree-row (#treeList), .feature-item (#featureList / #attachList rows), .kv-box,
+ *   Info readout rows, badges                                                          => INFORMATION ONLY
+ */
+
+/* ===================================================================== INTERACTIVE */
+
+/* ---- buttons: primary = filled (unchanged gradients), secondary = outlined */
+.btn {
+  background: var(--bg);
+  border-color: var(--border-hi);
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  background: var(--bg-3);
+  border-color: var(--control-border);
+}
+.btn:active:not(:disabled) { transform: translateY(1px); filter: brightness(0.92); }
+.btn:focus-visible,
+.select-ctrl:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.btn-primary { cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, var(--surface-hover) 0%, var(--amber) 55%, var(--amber) 100%); border-color: var(--control-border); }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--surface-hover) 0%, var(--amber) 55%, var(--amber) 100%); border-color: var(--control-border); }
+.btn:disabled { cursor: not-allowed; }
+
+/* ---- inputs: selects keep their native chevron; all get input chrome + hover + pointer */
+.select-ctrl {
+  cursor: pointer;
+  background-color: var(--bg-0);
+  border-color: var(--border-hi);
+}
+.select-ctrl:hover:not(:disabled) { border-color: var(--control-border); background-color: var(--bg-2); }
+.select-ctrl:focus { border-color: var(--cyan); }
+input[type="checkbox"], input[type="range"] { accent-color: var(--cyan); cursor: pointer; }
+label:has(> input[type="checkbox"]) { cursor: pointer; }
+
+/* ---- selectable rows: hover background, pointer, selected = left accent bar + tint
+        (simple-mode.js also gives them tabindex=0 / role=option / aria-selected + Enter/Space) */
+.part-item, .stream-item { cursor: pointer; }
+.part-item:hover, .stream-item:hover {
+  background: var(--bg-2);
+  border-color: var(--border-hi);
+}
+.part-item.selected, .stream-item.active {
+  background: var(--surface-hover);
+  border-color: var(--control-border);
+  box-shadow: none;
+}
+.part-item.selected .part-name, .stream-item.active .stream-name { color: var(--cyan); }
+.part-item:focus-visible, .stream-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+/* ===================================================================== INFORMATION (quiet) */
+
+/* ---- badges / counts: low-contrast chips, never button-like (border kept at 1px but transparent) */
+.badge {
+  background: var(--surface-hover);
+  border-color: transparent;
+  color: var(--text-2);
+  cursor: default;
+  font-weight: 500;
+}
+.badge-cyan { background: var(--surface-hover); color: var(--fg); border-color: transparent; }
+.badge-emerald { background: var(--surface-hover); color: var(--fg); border-color: transparent; }
+.badge-amber { background: var(--surface-hover); color: var(--fg); border-color: transparent; }
+
+/* ---- key/value telemetry: plain readouts */
+.kv-box {
+  background: transparent;
+  border-color: transparent;
+  border-left-color: var(--control-border);
+  border-radius: 0;
+  cursor: default;
+}
+.kv-label { color: var(--text-2); }
+
+/* ---- feature list + attachment rows + product tree rows: plain lines */
+.feature-item {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--control-border);
+  border-radius: 0;
+  cursor: default;
+}
+.feature-item code { color: var(--text-2); }
+.tree-row { cursor: default; color: var(--text-1); }
+.tree-row code { color: var(--text-2); }

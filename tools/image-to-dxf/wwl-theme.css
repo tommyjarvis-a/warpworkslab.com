@@ -1,0 +1,451 @@
+/* Warp Works Lab tools theme. */
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("wwl/fonts/chakrapetch-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("wwl/fonts/spacegrotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #111111;
+  --paper: #FFFFFF;
+  --amber: #FFB020;
+
+  --font-logo: "Orbitron", Arial, sans-serif; /* Logo only; use the supplied SVGs. */
+  --font-heading: "Chakra Petch", Arial, sans-serif;
+  --font-body: "Space Grotesk", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --heading-weight: 600;
+
+  --text-xs: .8125rem; --leading-xs: 1.25rem;
+  --text-sm: .875rem; --leading-sm: 1.375rem;
+  --text-base: 1rem; --leading-base: 1.5rem;
+  --text-lg: 1.125rem; --leading-lg: 1.875rem;
+  --text-h3: 1.25rem; --leading-h3: 1.75rem;
+  --text-h2: 1.75rem; --leading-h2: 2.25rem;
+  --text-h1: 2.5rem; --leading-h1: 2.875rem;
+  --text-h1-mobile: 1.875rem; --leading-h1-mobile: 2.25rem;
+  --text-h2-mobile: 1.5rem; --leading-h2-mobile: 2rem;
+
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem;
+  --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem;
+  --space-7: 3rem; --space-8: 4rem;
+  --gutter: 1.5rem;
+  --header-h: 6rem;
+  --control-h: 2.75rem;
+  --reading-width: 68ch;
+  --radius: 0;
+  --radius-control: 2px;
+  --shadow-none: none;
+  --shadow-menu: 0 4px 12px rgba(17,17,17,.16);
+  --motion-fast: 120ms ease;
+
+  /* Shared viewer/canvas tokens. Fixed light treatment in both UI modes. */
+  --canvas-bg: #F5F5F5;
+  --canvas-grid-minor: rgba(17,17,17,.08);
+  --canvas-grid-major: rgba(17,17,17,.16);
+  --viewer-bg-top: var(--canvas-bg);
+  --viewer-bg: var(--canvas-bg);
+  --viewer-bg-bottom: var(--canvas-bg);
+  --viewer-background: var(--canvas-bg);
+  --viewer-grid-minor: var(--canvas-grid-minor);
+  --viewer-grid-major: var(--canvas-grid-major);
+  --viewer-axis-x: #111111;
+  --viewer-axis-y: #8A5300;
+  --viewer-axis-z: #555555;
+  --viewer-edge-light-model: #111111;
+  --viewer-edge-dark-model: #FFFFFF;
+  --viewer-silhouette: #111111;
+  --viewer-selection: var(--amber);
+  --viewer-selection-casing: var(--ink);
+  --viewer-hover: var(--ink);
+  --viewer-hover-casing: var(--paper);
+  --viewer-halo: var(--ink);
+  --viewer-selection-width: 3px;
+  --viewer-hover-width: 2px;
+  --viewer-light-min: .80;
+  --viewer-light-max: 1;
+
+  --part-1: #E6E6E6; /* Light grey */
+  --part-2: #333333; /* Charcoal */
+  --part-3: #FFB020; /* Amber */
+  --part-4: #939393; /* Mid grey */
+  --part-5: #FFE5B3; /* Pale amber */
+  --part-6: #A66A00; /* Deep amber */
+  --part-7: #666666; /* Dark grey */
+
+  --dxf-bg: var(--canvas-bg);
+  --dxf-dim: rgba(255,255,255,.25); /* Fades the source toward white. */
+  --dxf-crop-outside: rgba(255,255,255,.65);
+  --dxf-trace: #111111;
+  --dxf-selected: var(--amber);
+  --dxf-hover: #4A4A4A;
+  --dxf-halo: #FFFFFF;
+  --dxf-selected-halo: #111111;
+  --dxf-layer-1: #111111;
+  --dxf-layer-2: #8A5300;
+  --dxf-layer-3: #005F73;
+  --dxf-layer-4: #70408A;
+  --dxf-warning: #B42318;
+  --dxf-crop: #111111;
+  --dxf-node-fill: var(--paper);
+  --dxf-node-border: var(--ink);
+  --dxf-node-selected: var(--amber);
+  --dxf-trace-width: 2px;
+  --dxf-selected-width: 3px;
+  --dxf-halo-width: 1.5px; /* Each side of the line, in CSS pixels. */
+
+  --sidebar-w: 280px;
+  --toolbar-h: 64px;
+  --icon-size: 20px;
+
+  --code-bg: var(--ink);
+  --code-fg: var(--paper);
+  
+  color-scheme: light;
+  --logo-light-display: block;
+  --logo-dark-display: none;
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --surface: #F5F5F5;
+  --surface-hover: #E8E8E8;
+  --input-bg: var(--paper);
+  --muted: #4A4A4A;
+  --subline: #444444;
+  --line: #D8D8D8;
+  --panel-line: var(--line);
+  --control-border: #707070;
+  --primary-bg: var(--ink);
+  --primary-fg: var(--paper);
+  --primary-hover-bg: var(--amber);
+  --primary-hover-fg: var(--ink);
+  --primary-active-bg: #444444;
+  --primary-active-fg: var(--paper);
+  --focus: var(--ink);
+  --error: #B42318;
+  --success: #146C3A;
+  --scanlines: repeating-linear-gradient(to bottom, rgba(17,17,17,.05) 0 1px, transparent 1px 6px);
+  --selection-bg: var(--amber);
+  --selection-fg: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  --logo-light-display: none;
+  --logo-dark-display: block;
+    --bg: var(--ink);
+    --fg: var(--paper);
+    --surface: #1C1C1C;
+    --surface-hover: #2A2A2A;
+    --input-bg: var(--ink);
+    --muted: #C6C6C6;
+    --subline: #BBBBBB;
+    --line: #3E3E3E;
+    --panel-line: var(--line);
+    --control-border: #999999;
+    --primary-bg: var(--paper);
+    --primary-fg: var(--ink);
+    --primary-hover-bg: var(--amber);
+    --primary-hover-fg: var(--ink);
+    --primary-active-bg: #C6C6C6;
+    --primary-active-fg: var(--ink);
+    --focus: var(--amber);
+    --error: #FF9B90;
+    --success: #8CE0AC;
+    --scanlines: repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 6px);
+    --selection-bg: var(--amber);
+    --selection-fg: var(--ink);
+  }
+}
+:root[data-theme="dark"], [data-theme="dark"] {
+  color-scheme: dark;
+  --logo-light-display: none;
+  --logo-dark-display: block;
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --surface: #1C1C1C;
+  --surface-hover: #2A2A2A;
+  --input-bg: var(--ink);
+  --muted: #C6C6C6;
+  --subline: #BBBBBB;
+  --line: #3E3E3E;
+  --panel-line: var(--line);
+  --control-border: #999999;
+  --primary-bg: var(--paper);
+  --primary-fg: var(--ink);
+  --primary-hover-bg: var(--amber);
+  --primary-hover-fg: var(--ink);
+  --primary-active-bg: #C6C6C6;
+  --primary-active-fg: var(--ink);
+  --focus: var(--amber);
+  --error: #FF9B90;
+  --success: #8CE0AC;
+  --scanlines: repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 6px);
+  --selection-bg: var(--amber);
+  --selection-fg: var(--ink);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --logo-light-display: block;
+  --logo-dark-display: none;
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --surface: #F5F5F5;
+  --surface-hover: #E8E8E8;
+  --input-bg: var(--paper);
+  --muted: #4A4A4A;
+  --subline: #444444;
+  --line: #D8D8D8;
+  --panel-line: var(--line);
+  --control-border: #707070;
+  --primary-bg: var(--ink);
+  --primary-fg: var(--paper);
+  --primary-hover-bg: var(--amber);
+  --primary-hover-fg: var(--ink);
+  --primary-active-bg: #444444;
+  --primary-active-fg: var(--paper);
+  --focus: var(--ink);
+  --error: #B42318;
+  --success: #146C3A;
+  --scanlines: repeating-linear-gradient(to bottom, rgba(17,17,17,.05) 0 1px, transparent 1px 6px);
+  --selection-bg: var(--amber);
+  --selection-fg: var(--ink);
+}
+
+/* Additional line widths from tools theme specification v2. */
+:root {
+  --viewer-edge-width: 1.25px;
+  --viewer-selection-casing-width: 1.5px;
+  --dxf-hover-width: 2.5px;
+  --dxf-warning-width: 2.5px;
+  --dxf-crop-width: 1.5px;
+}
+
+/* Compatibility names used by the hosted renderers. */
+:root {
+  --viewer-wire-1: var(--dxf-layer-1);
+  --viewer-wire-2: var(--ink);
+  --viewer-wire-3: var(--ink);
+  --viewer-wire-4: var(--ink);
+}
+
+:root {
+ --text: var(--fg);
+ --panel: var(--surface);
+ --accent: var(--fg);
+ --accent-2: var(--primary-bg);
+ --danger: var(--error);
+}
+html,body { margin:0; }
+body.wwl-tool {
+ box-sizing:border-box; height:100vh; height:100dvh; min-height:0; margin:0;
+ display:flex; flex-direction:column; overflow:hidden;
+ background:var(--bg); color:var(--fg);
+ font-family:var(--font-body); font-size:var(--text-base); line-height:var(--leading-base);
+}
+body.wwl-tool *,body.wwl-tool *::before,body.wwl-tool *::after {box-sizing:border-box;}
+body.wwl-tool ::selection {background:var(--amber);color:var(--ink);}
+.wwl-header {
+ order:-2; flex:none; position:relative; z-index:30; display:flex; align-items:center;
+ gap:20px; min-height:96px; padding:8px 24px; background:var(--bg); color:var(--fg);
+ border-bottom:1px solid var(--line);
+}
+.wwl-brand {display:flex;align-items:center;gap:20px;min-width:0;flex:1;}
+body.wwl-tool .wwl-logo {display:flex;flex:none;align-items:center;padding:4px 0;}
+.wwl-logo img {height:auto;max-width:none;}
+.wwl-logo .ww-logo-light {display:var(--logo-light-display);}
+.wwl-logo .ww-logo-dark {display:var(--logo-dark-display);}
+.wwl-logo .wwl-lockup {width:230px;}
+.wwl-logo .wwl-wordmark {width:148px;}
+.wwl-mobile-logo {display:none!important;}
+.wwl-tool-name {border-left:1px solid var(--line);padding-left:20px;font:600 1.125rem/1.5rem var(--font-heading);color:var(--fg);}
+.wwl-nav {display:flex;align-items:center;gap:16px;flex:none;}
+body.wwl-tool .wwl-nav a,body.wwl-tool .wwl-footer a {
+ display:inline-flex;align-items:center;min-height:44px;color:var(--fg);
+ text-decoration:underline;text-underline-offset:.22em;
+ font:600 .875rem/1.375rem var(--font-heading);
+}
+.wwl-scanstrip {order:-1;flex:none;height:8px;background:var(--scanlines);pointer-events:none;}
+.wwl-disclaimer {
+ order:2;flex:none;padding:8px 24px;background:var(--surface);color:var(--fg);
+ border-top:1px solid var(--line);font: .8125rem/1.2rem var(--font-body);
+}
+.wwl-disclaimer p {margin:0;}
+.wwl-disclaimer .wwl-draft-label {font:600 .8125rem/1.25rem var(--font-heading);margin-bottom:3px;}
+.wwl-disclaimer-text {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;}
+.wwl-footer {
+ order:3;flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ gap:0 20px;min-height:56px;padding:0 24px;border-top:1px solid var(--line);
+ background:var(--bg);color:var(--muted);font:.8125rem/1.25rem var(--font-body);
+ position:relative;z-index:30;
+}
+.wwl-footer p {margin:0;}
+.wwl-footer strong {color:var(--fg);font:600 13px/20px var(--font-heading);letter-spacing:.08em;}
+.wwl-footer-meta {display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.wwl-footer-legal {flex-basis:100%;padding-bottom:4px;color:var(--fg);}
+
+body.wwl-tool button {
+ min-height:44px;min-width:44px;border-radius:2px;
+ font-family:var(--font-heading);font-size:.875rem;line-height:1.25rem;font-weight:600;
+ color:var(--fg);background:var(--bg);border:1px solid var(--control-border);
+ box-shadow:none;transition:color 120ms ease,background-color 120ms ease,border-color 120ms ease;
+}
+body.wwl-tool button:hover:not(:disabled) {background:var(--surface-hover);color:var(--fg);border-color:var(--fg);}
+body.wwl-tool button:active:not(:disabled) {background:var(--fg);color:var(--bg);}
+body.wwl-tool button.btn-primary,body.wwl-tool button.primary {
+ background:var(--primary-bg);color:var(--primary-fg);border-color:var(--fg);
+}
+body.wwl-tool button.btn-primary:hover:not(:disabled),body.wwl-tool button.primary:hover:not(:disabled) {
+ background:var(--amber);color:var(--ink);border-color:var(--ink);
+}
+body.wwl-tool button.ghost,body.wwl-tool button.linkish {background:transparent;color:var(--fg);}
+body.wwl-tool button.linkish {border-color:transparent;text-decoration:underline;}
+body.wwl-tool button:disabled,body.wwl-tool button[aria-disabled="true"] {
+ opacity:1;color:var(--muted);background:var(--surface);border:1px dashed var(--control-border);cursor:default;
+}
+body.wwl-tool button[aria-pressed="true"],body.wwl-tool .seg button.on {
+ background:var(--amber);color:var(--ink);border-color:var(--ink);text-decoration:underline;text-underline-offset:4px;
+}
+body.wwl-tool :focus-visible {outline:3px solid var(--focus);outline-offset:3px;}
+body.wwl-tool canvas:focus-visible {outline:3px solid var(--amber);outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--ink);}
+body.wwl-tool input[type=text],body.wwl-tool input[type=number],body.wwl-tool input[type=password],
+body.wwl-tool input[type=search],body.wwl-tool select,body.wwl-tool textarea {
+ color:var(--fg);background:var(--input-bg);border:1px solid var(--control-border);border-radius:2px;font-size:16px;
+}
+body.wwl-tool input:hover,body.wwl-tool select:hover {border-color:var(--fg);}
+body.wwl-tool input,body.wwl-tool select {accent-color:var(--fg);}
+body.wwl-tool h1,body.wwl-tool h2,body.wwl-tool h3 {font-family:var(--font-heading);font-weight:600;color:var(--fg);}
+@media(max-width:760px) {
+ :root {--gutter:1rem;}
+ .wwl-header {flex-wrap:wrap;min-height:92px;padding:6px 16px;gap:0 12px;}
+ .wwl-brand {display:contents;}
+ body.wwl-tool .wwl-desktop-logo {display:none;}
+ body.wwl-tool .wwl-mobile-logo {display:flex!important;}
+ .wwl-tool-name {order:3;width:100%;border:0;padding:0 0 2px;font-size:1rem;line-height:1.25rem;}
+ .wwl-nav {margin-left:auto;max-width:50%;text-align:right;}
+ .wwl-disclaimer {padding:6px 16px;max-height:160px;overflow:auto;}
+ .wwl-disclaimer-text {grid-template-columns:1fr;gap:3px;}
+ .wwl-footer {padding:2px 16px;justify-content:flex-start;gap:0 12px;}
+ .wwl-footer-meta {gap:0 12px;}
+ .wwl-footer-meta a,.wwl-footer-meta p {display:inline-flex;align-items:center;}
+}
+@media(prefers-reduced-motion:reduce) {
+ body.wwl-tool,body.wwl-tool *,body.wwl-tool *::before,body.wwl-tool *::after {
+ animation:none!important;transition:none!important;scroll-behavior:auto!important;
+ }
+}
+
+body.wwl-tool #root {flex:1 1 auto;min-height:0;overflow:auto;}
+body.wwl-tool .app {min-height:100%;background:var(--bg);}
+body.wwl-tool .mark {background:linear-gradient(var(--fg),var(--fg)) 8px 16px/18px 2px no-repeat,linear-gradient(var(--fg),var(--fg)) 16px 8px/2px 18px no-repeat,var(--surface);border-color:var(--line);border-radius:2px;}
+body.wwl-tool .stage {background:var(--dxf-bg);}
+body.wwl-tool .viewbar {background:var(--bg);color:var(--fg);}
+body.wwl-tool .panel h2 {margin-top:0;}
+body.wwl-tool .swatch {border-color:var(--control-border);}
+body.wwl-tool input[type=range] {accent-color:var(--fg);height:20px;}
+body.wwl-tool .check {min-height:44px;align-items:center;}
+@media(min-width:901px) {
+ body.wwl-tool #root {overflow:hidden;}
+ body.wwl-tool .app {height:100%;}
+ body.wwl-tool .stage {display:flex;flex-direction:column;}
+ body.wwl-tool .canvas-wrap {height:auto;flex:1;min-height:0;}
+}
+@media(max-width:900px) {
+ body.wwl-tool .workspace {grid-template-columns:minmax(0,1fr);}
+}
+
+:root { --line:#D8D8D8; }
+@media(prefers-color-scheme:dark){:root:not([data-theme='light']){--line:#3E3E3E;}}
+
+/* Consistent control borders, keyboard focus, and compact-toolbar accessibility. */
+body.wwl-tool button {
+ transition:none;
+}
+body.wwl-tool :focus-visible {outline:3px solid var(--focus)!important;outline-offset:3px!important;}
+body.wwl-tool canvas:focus-visible {outline:3px solid #FFB020!important;outline-offset:-3px!important;}
+body.wwl-tool .sm-iconbtn {min-width:44px;min-height:44px;}
+body.wwl-tool .sm-brand-ver {font-size:13px;}
+@media(max-width:760px) {
+ .wwl-footer .wwl-footer-legal {font-size:.8125rem;}
+}
+
+@media(max-width:760px) {
+ .wwl-nav { flex-direction:column; align-items:flex-end; gap:0; max-width:calc(100% - 160px); }
+ body.wwl-tool .wwl-nav a { min-height:32px; line-height:1.2; }
+}
+
+/* Mobile: give the working area its own height; legal text and footer follow in normal flow. */
+@media(max-width:760px) {
+ body.wwl-tool { height:auto; min-height:100dvh; overflow:visible; }
+ .wwl-header { gap:4px 12px; }
+ .wwl-tool-name { padding-top:2px; }
+ body.wwl-tool .wwl-nav a { min-height:44px; }
+ .wwl-nav { flex-direction:column; gap:0; }
+ .wwl-disclaimer { max-height:none; overflow:visible; padding:12px 16px; }
+ .wwl-footer { padding:8px 16px max(8px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:1fr; gap:2px; }
+ .wwl-footer-meta { display:flex; flex-wrap:wrap; gap:0 12px; }
+ body.wwl-tool .wwl-footer a { min-height:32px; }
+}
+
+@media(max-width:760px) {
+ body.wwl-tool #root { flex:none; overflow:visible; }
+ body.wwl-tool .canvas-wrap { height:auto; min-height:0; }
+ body.wwl-tool .stage { height:auto; min-height:0; }
+}
+
+
+/* The tracing app measures its toolbar to size the canvas. */
+@media(min-width:901px) {
+ body.wwl-tool .workspace {grid-template-rows:minmax(0,1fr);}
+ body.wwl-tool .stage {height:100%;min-height:0;}
+}
+body.wwl-tool .viewbar {flex:none;}
+body.wwl-tool canvas.viewport {flex:none;}
+@media(max-width:760px) {
+ body.wwl-tool .canvas-wrap {height:calc(100svh - 108px);min-height:560px;}
+ body.wwl-tool .seg.compact {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0;}
+ body.wwl-tool .viewbar button {padding:6px 4px;font-size:.8125rem;line-height:1.2;}
+}
+
+/* Usage terms sit between the site header and the working tool. */
+.wwl-header {order:-3;}
+.wwl-scanstrip {order:-2;}
+.wwl-tools-license {
+ order:-1;flex:none;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;
+ gap:4px 12px;margin:0;padding:8px 24px;background:var(--bg);color:var(--fg);
+ border-bottom:1px solid var(--line);font:400 .875rem/1.375rem var(--font-body);
+}
+.wwl-tools-license strong {
+ display:inline-block;padding:1px 8px;border:1px solid var(--control-border);
+ font:600 .8125rem/1.25rem var(--font-heading);
+}
+.wwl-tools-license a {color:var(--fg);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;}
+@media(max-width:760px) {
+ .wwl-tools-license {padding:7px 16px;}
+ body.wwl-tool .wwl-header {
+   display:grid;grid-template-columns:148px minmax(0,1fr);align-items:center;gap:0 12px;
+ }
+ body.wwl-tool .wwl-mobile-logo {grid-column:1;grid-row:1;justify-self:start;}
+ body.wwl-tool .wwl-nav {grid-column:2;grid-row:1;width:100%;margin:0;max-width:none;}
+ body.wwl-tool .wwl-tool-name {grid-column:1 / -1;grid-row:2;}
+ body.wwl-tool .wwl-nav a {justify-content:flex-end;max-width:100%;}
+}
+
+/* Tools use the light theme regardless of the visitor's system preference. */
+html[data-theme="light"] { color-scheme:light; }
+body.wwl-tool canvas:focus-visible { outline:3px solid var(--amber)!important; outline-offset:-3px!important; box-shadow:inset 0 0 0 6px var(--ink)!important; }
+body.wwl-tool .sm-pill button[aria-expanded="true"],
+body.wwl-tool .seg button.on,
+body.wwl-tool button[aria-pressed="true"] {
+ background:var(--amber);color:var(--ink);border-color:var(--ink);
+}
+body.wwl-tool .swatch { border:1px solid var(--ink); }
