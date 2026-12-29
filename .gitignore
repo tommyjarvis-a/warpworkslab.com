@@ -1,0 +1,26 @@
+# Build output and dependencies
+dist/
+build/
+out/
+node_modules/
+coverage/
+.cache/
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Test and local files
+test-results/
+playwright-report/
+lighthouse-report*
+.lighthouse/
+.browser-profile/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db

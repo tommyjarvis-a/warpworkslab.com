@@ -1,0 +1,69 @@
+/* Optional Lab gear block. These styles apply only inside #merch. */
+#merch { border-top: 1px solid var(--fg); padding: 56px var(--gutter); }
+#merch .merch-inner { width: 100%; max-width: 1440px; margin-inline: auto; }
+#merch .merch-eyebrow {
+  font: 700 13px/1.5 "Space Grotesk", Arial, sans-serif;
+  letter-spacing: .12em;
+  margin-bottom: 12px;
+}
+#merch h2 {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  font-weight: 700;
+}
+#merch .merch-intro { margin-top: 16px; max-width: 60ch; color: var(--subline); font-size: 20px; }
+#merch .merch-list {
+  list-style: none;
+  padding: 0;
+  margin: 36px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+#merch .merch-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+#merch h3 {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+#merch .merch-card > p:last-child { color: var(--subline); font-size: 17px; }
+#merch .merch-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+#merch .merch-status span {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--amber);
+  outline: 1px solid var(--ink);
+}
+@media (max-width: 760px) {
+  #merch { padding-block: 40px; }
+  #merch .merch-list { grid-template-columns: minmax(0, 1fr); margin-top: 24px; gap: 12px; }
+  #merch .merch-card { padding: 20px; }
+  #merch h3 { font-size: 23px; }
+  #merch .merch-status { margin-bottom: 8px; }
+  #merch .merch-card > p:last-child { font-size: 16px; }
+  #merch .merch-intro { font-size: 17px; }
+}
+@media (max-width: 359px) {
+  #merch { padding-block: 32px; }
+  #merch .merch-card { padding: 16px; }
+}
+@media (min-width: 1001px) {
+  #merch { padding: 72px clamp(36px, 3.6vw, 60px); }
+}
