@@ -2,8 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Steven Moran · Warp Works Lab">
 <meta name="color-scheme" content="light">
@@ -42,7 +41,7 @@
 </div>
 <section class="drop-strip">
   <div class="dropzone" id="dropzone">
-    <input type="file" id="fileInput" accept=".pdf,application/pdf" style="display:none" />
+    <input type="file" id="fileInput" accept=".pdf,application/pdf" />
     <div class="dz-left">
       <div class="dz-icon">PDF</div>
       <div class="dz-meta">
@@ -101,7 +100,7 @@
     </div>
 
     <div class="opt-group">
-      <label class="opt-label" for="inpTargetWidth">Target Width (px) <span id="lblTargetAspect" style="color:var(--cyan);font-weight:600;text-transform:none;"></span></label>
+      <label class="opt-label" for="inpTargetWidth">Target Width (px) <span id="lblTargetAspect"></span></label>
       <input type="number" id="inpTargetWidth" min="50" max="100000" step="50" placeholder="Auto (1:1)" title="Set target CGM width in pixels; height scales automatically to keep the original aspect ratio" />
     </div>
   </div>
@@ -149,10 +148,10 @@
         <span>CGM output (decoded)</span>
       </div>
       <div class="pane-tools">
-        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+        <label class="cgm-view-check">
           <input type="checkbox" id="chkBlueprint" /> Brand preview
         </label>
-        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-left:8px;">
+        <label class="cgm-view-check cgm-view-check-spaced">
           <input type="checkbox" id="chkNodes" /> Show Vertices
         </label>
       </div>

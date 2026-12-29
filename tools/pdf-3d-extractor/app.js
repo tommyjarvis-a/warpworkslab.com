@@ -3728,6 +3728,13 @@
   }
 
   // Product tree (PRC product occurrences) + wires + embedded file attachments
+  function applyGeneratedStyles(container) {
+    container.querySelectorAll('[data-generated-style]').forEach((el) => {
+      el.style.cssText = el.getAttribute('data-generated-style');
+      el.removeAttribute('data-generated-style');
+    });
+  }
+
   function renderTreeAndAttachments() {
     const treeEl = document.getElementById('treeList');
     if (treeEl) {
@@ -3736,7 +3743,7 @@
         if (!n || budget-- <= 0) return;
         const items = (n.part && n.part.items) || [];
         const meshes = items.filter((it) => it.partName).length, wires = items.filter((it) => it.wireName).length;
-        rows.push(`<div class="tree-row" style="padding-left:${6 + depth * 12}px" title="${escHTML(n.matrix ? 'transformed' : '')}">` +
+        rows.push(`<div class="tree-row" data-generated-style="padding-left:${6 + depth * 12}px" title="${escHTML(n.matrix ? 'transformed' : '')}">` +
           `<span>${n.children && n.children.length ? '▾' : '•'} ${escHTML(n.name || (n.part && n.part.name) || 'product')}</span>` +
           `<code>${meshes ? meshes + ' mesh' : ''}${wires ? ' ' + wires + ' wire' : ''}</code></div>`);
         for (const c of n.children || []) walk(c, depth + 1);
@@ -3746,7 +3753,8 @@
       if (budget <= 0) rows.push('<div class="tree-row">… (truncated)</div>');
       const wires = state.wires || [];
       if (wires.length) rows.push(`<div class="tree-row"><span>Wires / curves</span><code>${wires.length}</code></div>`);
-      treeEl.innerHTML = rows.join('') || '<div class="tree-row" style="color:var(--text-2)">No product structure in this stream</div>';
+      treeEl.innerHTML = rows.join('') || '<div class="tree-row" data-generated-style="color:var(--text-2)">No product structure in this stream</div>';
+      applyGeneratedStyles(treeEl);
     }
     const badge = document.getElementById('treeCountBadge');
     if (badge) badge.textContent = `${(state.attachments || []).length} Attachment${(state.attachments || []).length === 1 ? '' : 's'}`;
@@ -3757,9 +3765,10 @@
       attEl.innerHTML = atts.map((a, i) => `
         <div class="feature-item">
           <div><strong>${escHTML(attachmentFileName(a, i))}</strong>
-            <div style="font-size:10px;color:var(--text-2);font-family:var(--mono);">${a.isCAD ? 'CAD file • ' : ''}${a.size.toLocaleString()} B • ${escHTML(a.where)}${a.error ? ' • ' + escHTML(a.error) : ''}</div></div>
+            <div data-generated-style="font-size:10px;color:var(--text-2);font-family:var(--mono);">${a.isCAD ? 'CAD file • ' : ''}${a.size.toLocaleString()} B • ${escHTML(a.where)}${a.error ? ' • ' + escHTML(a.error) : ''}</div></div>
           ${a.bytes ? `<button class="btn btn-sm" data-att="${i}">Save</button>` : '<code>unreadable</code>'}
         </div>`).join('');
+      applyGeneratedStyles(attEl);
       attEl.querySelectorAll('button[data-att]').forEach((b) => b.addEventListener('click', () => {
         const i = +b.getAttribute('data-att'); const a = atts[i]; if (a && a.bytes) triggerDownload(a.bytes, attachmentFileName(a, i), attachmentMime(a) || 'application/octet-stream');
       }));
@@ -3774,7 +3783,7 @@
     if (banner) {
       // Count the triangles as parsed from the file (the STL/B-Rep count excludes degenerate ones).
       const big = bounds.totalParsedTris > BIG_MODEL_TRIS;
-      banner.style.display = big ? '' : 'none';
+      banner.style.display = big ? 'block' : '';
       if (big) {
         banner.textContent = `Large model: ${bounds.totalParsedTris.toLocaleString()} triangles. The viewer shows a decimated preview; ` +
           'exports stream body by body at full detail (STL/OBJ are the lightest). Use "Reduce detail" to shrink exported files.';
@@ -3856,11 +3865,12 @@
         </div>
         <div class="kv-box">
           <div class="kv-label">2-Manifold Topology</div>
-          <div class="kv-val" style="color:${bounds.allWatertight ? '#34d399' : '#fbbf24'}">
+          <div class="kv-val" data-generated-style="color:${bounds.allWatertight ? '#34d399' : '#fbbf24'}">
             ${bounds.allWatertight ? 'Closed Solid (0 Open)' : 'Surface Shell'}
           </div>
         </div>
       `;
+      applyGeneratedStyles(bboxGrid);
     }
 
     // Analytic CAD features list
@@ -3880,11 +3890,12 @@
         <div class="feature-item">
           <div>
             <strong>${escHTML(ft.label)}</strong>
-            <div style="font-size:10px;color:var(--text-2);font-family:var(--mono);">${escHTML(ft.partName)}</div>
+            <div data-generated-style="font-size:10px;color:var(--text-2);font-family:var(--mono);">${escHTML(ft.partName)}</div>
           </div>
           <code>${escHTML(ft.type)}</code>
         </div>
       `).join('');
+      applyGeneratedStyles(featureList);
     }
 
     renderTreeAndAttachments();
@@ -4089,12 +4100,13 @@
       item.innerHTML =
         `<div class="part-row">` +
         `<button type="button" class="part-eye" data-idx="${idx}" title="${p.visible ? 'Hide' : 'Show'}" aria-label="${p.visible ? 'Hide' : 'Show'} ${escHTML(p.name)}">${p.visible ? EYE_SVG : EYE_OFF_SVG}</button>` +
-        `<span class="swatch" style="background:rgb(${r},${g},${b})"></span>` +
+        `<span class="swatch" data-generated-style="background:rgb(${r},${g},${b})"></span>` +
         `<span class="part-name" title="${escHTML(nameTip)}">${escHTML(p.name)}</span>` +
         `<span class="part-type" data-kind="${kind.toLowerCase()}">${kind}</span>` +
         `<span class="part-wt" data-wt="${wt ? 'yes' : 'no'}" title="${wt ? 'Closed (watertight)' : 'Has open edges'}">${wt ? 'Yes' : 'No'}</span>` +
         `<span class="part-tris" title="${nt.toLocaleString()} triangles">${formatTriCount(nt)}</span>` +
         `</div>`;
+      applyGeneratedStyles(item);
       item.querySelector('.part-eye').addEventListener('click', (ev) => { ev.stopPropagation(); setPartVisible(idx, !p.visible); });
       item.querySelector('.part-eye').addEventListener('dblclick', (ev) => ev.stopPropagation());
       item.querySelector('.part-name').addEventListener('dblclick', (ev) => { ev.stopPropagation(); ev.preventDefault(); startRename(idx); });

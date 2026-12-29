@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.1 — 2026-12-29
+
+### Fixed
+
+- Code blocks in the ESP32 build guide are readable again in light mode.
+
+### Changed
+
+- Documented all browser storage used by the 3D PDF Extractor in the tool and its documentation.
+- Tool files and guide assets now refresh in the background while remaining available offline.
+- Moved inline styles out of markup and removed the inline-style and blob-worker permissions from the 3D PDF Extractor and PDF to CGM content security policies.
+- Removed hidden firmware repository links from the ESP32 guide until the repository is public; the guide now contains only the visible text.
+- Updated the README and removed local file paths from published files.
+- Added license and origin notes for the Image to DXF bundler and tracing worker and for the PDF to CGM text glyphs.
+- Corrected the WebAssembly file's permissions.
+- Linked the ESP32 firmware repository from the build guide.
+- Made the custom engineering tool pages searchable.
+
+## 0.6.0 — 2026-12-29
+
+### Added
+
+- Added the 3D printing, Engineering & Design, and Shop pages, with shared navigation and a phone menu.
+- Added the ESP32-S3 RGB bridge build guide at /engineering/esp32-rgb-bridge/.
+- Added three browser tools in a shared light theme: 3D PDF Extractor, Image to DXF, and PDF to CGM, with their third-party license notices.
+- Added tool license terms and disclaimers, and offline caching for the site pages, guide, and tools.
+
+### Changed
+
+- Replaced the single-page coming-soon layout with the multi-page site.
+
 ## 0.5.0 — 2026-12-29
 
 ### Added

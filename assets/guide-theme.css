@@ -1,7 +1,6 @@
 /* Warp Works Lab tools theme v1. Draft for approval.
    Load after existing styles. Map legacy tool variables to these tokens.
    Copy the kit logos/favicons and fonts to the host; do not hotlink.
-   Font paths match assets/fonts.
    Requires a real Chakra Petch SemiBold 600 file. */
 @font-face {
   font-family: "Chakra Petch";
@@ -503,6 +502,7 @@ body.guide-page { --gutter: 24px; }
 .guide-page .guide-disclaimer li + li { margin-top: 8px; }
 .guide-page .draft-label { display: inline-block; font: 400 .8125rem/1.25rem var(--font-body); margin-left: 8px; }
 .guide-page code { font-family: var(--font-mono); font-size: .9em; background: var(--surface); padding: .1em .3em; overflow-wrap: anywhere; }
+.guide-page pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
 .guide-page .guide-back { margin-top: 40px; }
 .guide-page a { color: var(--fg); text-decoration: underline; text-underline-offset: .22em; }
 .guide-page .guide-home { text-decoration: none; }

@@ -141,3 +141,8 @@ body.wwl-tool[data-tool="cgm"] .ww-suite-status { gap:2px 8px;font-size:.8125rem
 @media(min-width:761px) {
  body.wwl-tool[data-tool="cgm"] .ww-status-text { flex:0 1 auto;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
 }
+
+#fileInput { display:none; }
+#lblTargetAspect { color:var(--cyan);font-weight:600;text-transform:none; }
+.cgm-view-check { cursor:pointer;display:inline-flex;align-items:center;gap:4px; }
+.cgm-view-check-spaced { margin-left:8px; }

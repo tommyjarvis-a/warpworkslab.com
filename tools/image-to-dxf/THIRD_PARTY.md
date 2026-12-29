@@ -11,13 +11,17 @@ contain no retained license comments or source maps.
 | React | 19.3.1 | MIT | Main bundle |
 | React DOM | 19.3.1 | MIT | Main bundle |
 | scheduler | Not recorded; React DOM 19.3.1 requires ^0.28.0 | MIT | Main bundle |
-| Vite module-preload helper (probable identification) | Not recorded | MIT | Main bundle |
-| Bundler CommonJS wrapper | Not identified | Not identified | Main bundle |
+| Vite module-preload polyfill | Not recorded | MIT | Main bundle |
+| Rolldown CommonJS runtime wrapper (__commonJSMin) | Not recorded | MIT | Main bundle |
+| Image tracing worker | Hosted tool v1.0.1 | original code by Steven Moran · Warp Works Lab (unverified, confirm with Dev) | Tracing worker |
 
-The tracing worker contains JavaScript for image smoothing, contour extraction and
-fitting lines, arcs and splines. Its origin cannot be confirmed from the compiled
-file. No named tracing library, such as Potrace or ImageTracer, and no WebAssembly
-code were identified in either bundle.
+The tracing worker (assets/vectorize.worker-Co0BM_hg.js) performs Gaussian smoothing,
+contour extraction, color clustering, and fitting of lines, arcs and splines.
+It was written for this tool: original code by Steven Moran · Warp Works Lab (unverified, confirm with Dev).
+No Potrace or ImageTracer code, and no WebAssembly code, was identified in the worker.
+
+The CommonJS wrapper at the start of the main bundle matches Rolldown's minimized
+__commonJSMin helper, apart from renamed identifiers. Rolldown is the bundler used by Vite 8.
 
 ## React and React DOM
 
@@ -79,6 +83,34 @@ The embedded helper matches Vite's module-preload polyfill; the build version is
 MIT License
 
 Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~~
+
+## Rolldown CommonJS runtime wrapper
+
+Source: https://github.com/rolldown/rolldown
+
+~~~~
+MIT License
+
+Copyright (c) 2024-present VoidZero Inc. & Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

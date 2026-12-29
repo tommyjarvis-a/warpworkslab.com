@@ -16,6 +16,10 @@ See the License for the specific language governing permissions and limitations 
 
 The PDF.js build retains the license notices included in both vendor files.
 
+## Single-stroke text glyphs
+
+app.js contains a table named STROKE_GLYPHS, introduced by the comment "Simplex/CAD Single-Stroke Vector Font for Text-to-Path". It defines single-stroke letters, digits and symbols on a small coordinate grid. The source history of this tool does not record where this table came from or under which license it is provided. Its origin and license are unknown.
+
 ## Website fonts (SIL Open Font License 1.1)
 
 Orbitron, Chakra Petch, and Space Grotesk retain their original license notices in wwl/fonts/.

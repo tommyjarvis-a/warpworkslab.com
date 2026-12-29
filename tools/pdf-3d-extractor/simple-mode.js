@@ -400,7 +400,7 @@
       ['Bounding box & topology', badge('unitBadge', 'badge-cyan'), true, h('div', { class: 'kv-grid', id: 'bboxGrid' })],
       ['Detected features', badge('featureCountBadge', 'badge-emerald'), false, h('div', { class: 'feature-list', id: 'featureList' })],
       ['Product tree & attachments', badge('treeCountBadge', 'badge-cyan'), false, [
-        h('div', { class: 'feature-list', id: 'treeList', style: 'max-height:220px;overflow:auto;font-size:11px;' }),
+        h('div', { class: 'feature-list', id: 'treeList' }),
         h('div', { class: 'feature-list', id: 'attachList' })]]
     ]) {
       ui.infoBody.append(h('details', { class: 'sm-sec', open: !!open }, h('summary', null, h('span', { text: title }), badgeEl),

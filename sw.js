@@ -1,6 +1,6 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.0";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.1";
 /* Site pages. Each is cached on its own so an offline visit gets that page, not the homepage. */
 const PAGES = ["/", "/3d-printing/", "/engineering/", "/shop/", "/engineering/esp32-rgb-bridge/",
   "/tools/pdf-3d-extractor/", "/tools/image-to-dxf/", "/tools/pdf-to-cgm/"];
@@ -148,15 +148,28 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  if (url.pathname.startsWith("/assets/engineering-esp32-rgb-bridge/") || url.pathname.startsWith("/tools/")) {
-    event.respondWith((async function () {
+  if (url.pathname.startsWith("/assets/engineering-esp32-rgb-bridge/") ||
+      url.pathname.startsWith("/tools/") ||
+      GUIDE_ASSETS.includes(url.pathname)) {
+    // Return cached files immediately, refresh them for the next visit, and keep working offline.
+    const update = (async function () {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
-      if (cached) return cached;
-      const response = await fetch(request);
-      if (response.ok) event.waitUntil(cache.put(request, response.clone()));
-      return response;
-    })());
+      const key = GUIDE_ASSETS.includes(url.pathname) ? url.pathname : request;
+      let cached = null;
+      try { cached = await cache.match(key); } catch (error) { /* Cache Storage unavailable. */ }
+      const refresh = (async function () {
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response.ok) {
+          try { await cache.put(key, response.clone()); } catch (error) { /* Storage may be full. */ }
+        }
+        return response;
+      })();
+      refresh.catch(function () { /* Offline requests use the cached copy. */ });
+      if (cached) return { response: cached, refresh: refresh };
+      return { response: await refresh, refresh: refresh };
+    })();
+    event.waitUntil(update.then(function (result) { return result.refresh; }).catch(function () {}));
+    event.respondWith(update.then(function (result) { return result.response; }));
     return;
   }
 

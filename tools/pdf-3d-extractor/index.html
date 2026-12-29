@@ -2,8 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Steven Moran · Warp Works Lab">
 <meta name="color-scheme" content="light">
@@ -42,7 +41,7 @@
   <input type="file" id="fileInput" accept=".pdf,.u3d,.prc" hidden />
   <main class="workbench">
     <section class="stage-pane">
-      <div id="bigModelBanner" style="display:none"></div>
+      <div id="bigModelBanner"></div>
       <div class="viewport-wrap">
         <canvas id="viewportCanvas"></canvas>
       </div>
@@ -70,7 +69,17 @@
 </aside>
 <footer class="wwl-footer">
   <strong>BUILD · CREATE · MAKE</strong>
-  <div class="wwl-footer-meta"><p>© 2026 Steven Moran · Warp Works Lab</p><a href="THIRD_PARTY.md">Third-party licenses</a><a href="/">warpworkslab.com</a></div>
+  <div class="wwl-footer-meta"><p>© 2026 Steven Moran · Warp Works Lab</p><details class="wwl-privacy"><summary>Privacy and browser storage</summary><div class="wwl-privacy-panel">
+    <p>Files and PDF passwords are processed in your browser. Nothing is uploaded, and your files and passwords are not saved.</p>
+    <p>This tool saves the following in your browser's local storage, only on this device:</p>
+    <ul>
+      <li><code>pdf3d-extractor.exportFlow</code>: export format, STEP body type and fallback, and STL encoding.</li>
+      <li><code>pdf3d-extractor.viewPrefs</code>: viewer background, floor grid, and projection.</li>
+      <li><code>pdf3d.orbitMode</code>: free or turntable orbit mode.</li>
+      <li><code>pdf3d.cadKernel</code>: a fallback flag recording that the CAD fitting component loaded in this browser.</li>
+    </ul>
+    <p>After its first load, browser cache storage keeps the CAD fitting component (WebAssembly) under this name:<code>pdf3d-cad-kernel-occjs-2.0.0-beta.b5ff984</code> Separately, the site's offline cache stores website and tool files for offline use. You can remove all of this by clearing this site's data in your browser.</p>
+  </div></details><a href="THIRD_PARTY.md">Third-party licenses</a><a href="/">warpworkslab.com</a></div>
   <p class="wwl-footer-legal">Custom engineering tools and guides are provided as is, without warranty. Use at your own risk. © Steven Moran · Warp Works Lab.</p>
 </footer>
 <script src="../wwl-suite.js" defer></script>
