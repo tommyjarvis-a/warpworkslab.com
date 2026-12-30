@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.4 — 2026-12-29
+
+### Added
+
+- Added DIY as its own section, with a homepage story beat and card, a /diy/ page, and DIY in the navigation.
+- Moved the ESP32-S3 RGB bridge build guide to /diy/esp32-rgb-bridge/.
+
+### Changed
+
+- The homepage Engineering & Design text now points only to design services and custom tools.
+- The four homepage cards are about the same height on desktop, with the DIY photo beside its text.
+- Engineering & Design now links to the DIY section instead of listing the build guide.
+- /engineering/esp32-rgb-bridge/ redirects to the guide's new address.
+
+### Fixed
+
+- On desktop, the navigation logo and links on inner pages now line up with the page content.
+- A slow older download can no longer replace a newer saved copy of a page or file in the offline cache.
+- On a slow connection, a tool page and its files now finish loading after about 4 seconds instead of about 8.
+- Upgrading removes an empty leftover CAD fitting component cache, and keeps it when the component is stored.
+
 ## 0.6.3 — 2026-12-29
 
 ### Fixed

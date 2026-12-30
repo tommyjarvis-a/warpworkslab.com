@@ -1,6 +1,6 @@
 # Warp Works Lab
 
-Version **0.6.3**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
+Version **0.6.4**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
 
 Plain HTML, CSS, and JavaScript. No build step is needed to serve the published files. There are no analytics, cookies, or third-party requests. The site pages use a light theme and follow the visitor's dark-mode preference; the tools use a light theme. Motion stops when reduced motion is requested.
 
@@ -10,9 +10,10 @@ Plain HTML, CSS, and JavaScript. No build step is needed to serve the published 
 |---|---|
 | / | Homepage |
 | /3d-printing/ | 3D printing service and upcoming printed products |
-| /engineering/ | Engineering and design services, browser tools, and DIY builds |
+| /engineering/ | Engineering and design services and browser tools |
+| /diy/ | DIY build guides |
 | /shop/ | Upcoming products from the lab |
-| /engineering/esp32-rgb-bridge/ | ESP32-S3 RGB bridge build guide |
+| /diy/esp32-rgb-bridge/ | ESP32-S3 RGB bridge build guide |
 | /tools/pdf-3d-extractor/ | Extract 3D models from PDF, U3D, and PRC files and export CAD files |
 | /tools/image-to-dxf/ | Trace PNG, JPG, or WebP images into DXF curves |
 | /tools/pdf-to-cgm/ | Convert PDF drawings into CGM vector files |
@@ -29,7 +30,7 @@ Free for personal use. Commercial use requires a license. See the license terms 
 
 ## ESP32-S3 build guide
 
-The build guide is under Engineering & Design at /engineering/esp32-rgb-bridge/ and is listed in the sitemap.
+The build guide is under DIY at /diy/esp32-rgb-bridge/ and is listed in the sitemap. /engineering/esp32-rgb-bridge/ redirects there.
 
 The ESP32 guide links to the public firmware repository at https://github.com/tommyjarvis-a/esp32-rgb-bridge (html attribute data-firmware-repo="on").
 
