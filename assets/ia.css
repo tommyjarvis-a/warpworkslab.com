@@ -94,6 +94,12 @@ html { scroll-padding-top: calc(var(--nav-h) + 12px); }
 @media (min-width: 1001px) {
   .topnav-inner { padding-inline: clamp(36px, 3.6vw, 60px); }
   .nav-scroll { display: contents; }
+  /* Keep the homepage links left-aligned with the page content. */
+  .home .topnav-inner .nav-list { margin-left: 0; }
+}
+/* Below desktop, the homepage wrapper leaves the existing tablet and phone layouts unchanged. */
+@media (max-width: 1000px) {
+  .home .topnav-inner { display: contents; }
 }
 
 /* ---------- Shared bits ---------- */
@@ -538,7 +544,8 @@ details[open] > summary .caret { transform: translateY(1px) rotate(225deg); }
   }
   .topnav.nav-desktop { display: none; }
   .topnav.nav-mobile { display: flex; }
-  .topnav > .nav-scroll, .topnav > .nav-list { display: none; }
+  .topnav > .nav-scroll, .topnav > .nav-list,
+  .home .topnav-inner > .nav-scroll, .home .topnav-inner > .nav-list { display: none; }
   .topnav .nav-brand, .topnav .nav-brand-home, .inner-page .topnav .nav-brand {
     display: block;
     margin: 0;

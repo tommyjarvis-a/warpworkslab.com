@@ -1,6 +1,8 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.2";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.3";
+/* Use a saved tool page or asset if the network has not responded by then. */
+const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Site pages. Each is cached on its own so an offline visit gets that page, not the homepage. */
 const PAGES = ["/", "/3d-printing/", "/engineering/", "/shop/", "/engineering/esp32-rgb-bridge/",
   "/tools/pdf-3d-extractor/", "/tools/image-to-dxf/", "/tools/pdf-to-cgm/"];
@@ -13,6 +15,13 @@ const GUIDE_ASSETS = [
 /* Tool shells: the files each tool page loads directly. The 50 MB OpenCascade wasm is not precached;
    it is cached on first use instead. */
 const TOOL_SHELL = [
+  "/tools/image-to-dxf/assets/vectorize.worker-Co0BM_hg.js",
+  "/tools/pdf-3d-extractor/wwl/fonts/chakrapetch-semibold.woff2",
+  "/tools/pdf-3d-extractor/wwl/fonts/spacegrotesk.woff2",
+  "/tools/image-to-dxf/wwl/fonts/chakrapetch-semibold.woff2",
+  "/tools/image-to-dxf/wwl/fonts/spacegrotesk.woff2",
+  "/tools/pdf-to-cgm/wwl/fonts/chakrapetch-semibold.woff2",
+  "/tools/pdf-to-cgm/wwl/fonts/spacegrotesk.woff2",
   "/tools/pdf-3d-extractor/wwl/favicon.svg",
   "/tools/pdf-3d-extractor/app-base.css",
   "/tools/pdf-3d-extractor/affordance.css?v=1.9.0",
@@ -152,24 +161,77 @@ function revalidated(response) {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers: headers });
 }
 
+/* Race a network-first request against the saved copy. With no saved copy, wait for the network.
+   The request itself continues after a timeout and refreshes the cache. */
+function networkWithTimeout(network, lookup, onError) {
+  return new Promise(function (resolve, reject) {
+    let settled = false;
+    function finish(callback, value) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      callback(value);
+    }
+    const timer = setTimeout(async function () {
+      let cached = null;
+      try { cached = await lookup(); } catch (error) { /* Keep waiting for the network. */ }
+      if (cached) finish(resolve, revalidated(cached));
+    }, TOOL_NETWORK_TIMEOUT_MS);
+    network.then(
+      function (response) { if (!settled) finish(resolve, revalidated(response)); },
+      async function (error) {
+        if (settled) return;
+        try { finish(resolve, await onError(error)); }
+        catch (fallbackError) { finish(reject, fallbackError); }
+      }
+    );
+  });
+}
+
 self.addEventListener("fetch", function (event) {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
+    const key = pageKey(url.pathname);
+    if (url.pathname.startsWith("/tools/")) {
+      let savedCache = null;
+      const cacheReady = caches.open(CACHE_NAME).then(function (cache) { savedCache = cache; return cache; });
+      const network = cacheReady.then(async function () {
+        const response = await fetch(request, { cache: "no-cache" });
+        let writing = null;
+        if (response.ok && key) writing = savedCache.put(key, response.clone());
+        return { response: response, writing: writing };
+      });
+      event.waitUntil(network.then(function (result) { return result.writing; }).catch(function () { /* Offline or storage unavailable. */ }));
+      async function lookup() {
+        return key ? (await cacheReady).match(key) : null;
+      }
+      event.respondWith(networkWithTimeout(
+        network.then(async function (result) {
+          const response = result.response;
+          if (key && response.status >= 500) {
+            const cached = await lookup();
+            if (cached) return cached;
+          }
+          return response;
+        }),
+        lookup,
+        async function (error) {
+          const cached = await lookup();
+          if (cached) return revalidated(cached);
+          throw error;
+        }
+      ));
+      return;
+    }
     event.respondWith((async function () {
       const cache = await caches.open(CACHE_NAME);
-      const key = pageKey(url.pathname);
       try {
-        const isTool = url.pathname.startsWith("/tools/");
-        const response = isTool ? await fetch(request, { cache: "no-cache" }) : await fetch(request);
+        const response = await fetch(request);
         if (response.ok && key) event.waitUntil(cache.put(key, response.clone()));
-        if (isTool && key && response.status >= 500) {
-          const cached = await cache.match(key);
-          if (cached) return revalidated(cached);
-        }
-        return isTool ? revalidated(response) : response;
+        return response;
       } catch (error) {
         // Offline: serve this page if it is cached. Unknown paths keep their network error.
         const cached = key ? await cache.match(key) : null;
@@ -233,12 +295,17 @@ self.addEventListener("fetch", function (event) {
       }
 
       if (networkFirst) {
-        try { return revalidated(await refresh()); }
-        catch (error) {
-          const cached = await lookup();
-          if (cached) return revalidated(cached);
-          throw error;
-        } finally { resolveRefresh(); }
+        const network = refresh();
+        network.then(resolveRefresh, resolveRefresh);
+        return networkWithTimeout(
+          network,
+          lookup,
+          async function (error) {
+            const cached = await lookup();
+            if (cached) return revalidated(cached);
+            throw error;
+          }
+        );
       }
 
       // Images, fonts and other static assets remain available from the cache.

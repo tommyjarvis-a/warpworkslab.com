@@ -23,16 +23,27 @@ const KERNEL_GZ_BYTES = 13719175;  // typical transfer size with gzip
 // fetch the wasm ourselves to report download progress (bytes are decompressed bytes; Content-Length may be the gzip size)
 // Cache Storage copy of the wasm (cacheName from cad-export.js, versioned by the kernel tag): read first, written after a
 // successful download; cad-export.js probes the same entry for estimate.kernelCached. Missing Cache Storage = HTTP cache only.
-async function openKernelCache(name) {
-  try { if (!name || typeof caches === 'undefined') return null; const c = await caches.open(name);
+function cleanOldKernelCaches(name) {
+  try {
     caches.keys().then(ks => ks.forEach(k => { if (k !== name && k.startsWith('pdf3d-cad-kernel-')) caches.delete(k); })).catch(() => {});
-    return c; } catch (e) { return null; }
+  } catch (e) { /* Cache Storage unavailable. */ }
 }
 async function fetchWasm(post, cacheName) {
-  const cache = await openKernelCache(cacheName);
-  if (cache) { try { const hit = await cache.match(KERNEL_WASM); if (hit && hit.ok) { const b = new Uint8Array(await hit.arrayBuffer()); if (b.length > 1e6) return b; } } catch (e) { /* fall through to the network */ } }
+  const storage = !!(cacheName && typeof caches !== 'undefined' && caches);
+  if (storage) {
+    try {
+      cleanOldKernelCaches(cacheName);
+      const hit = await caches.match(KERNEL_WASM, { cacheName: cacheName });
+      if (hit && hit.ok) { const b = new Uint8Array(await hit.arrayBuffer()); if (b.length > 1e6) return b; }
+    } catch (e) { /* fall through to the network */ }
+  }
   const out = await downloadWasm(post);
-  if (cache) { try { await cache.put(KERNEL_WASM, new Response(out, { headers: { 'Content-Type': 'application/wasm', 'Content-Length': String(out.length) } })); } catch (e) { /* quota / private mode */ } }
+  if (storage) {
+    try {
+      const cache = await caches.open(cacheName);
+      await cache.put(KERNEL_WASM, new Response(out, { headers: { 'Content-Type': 'application/wasm', 'Content-Length': String(out.length) } }));
+    } catch (e) { /* quota / private mode */ }
+  }
   return out;
 }
 async function downloadWasm(post) {

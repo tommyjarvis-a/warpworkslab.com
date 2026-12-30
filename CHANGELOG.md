@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.3 — 2026-12-29
+
+### Fixed
+
+- The homepage navigation on desktop now lines up with the page content.
+- The three tool pages now save themselves for offline use even when a visitor opens a tool first.
+- Tool pages and files use the saved copy when the network takes more than 4 seconds to respond.
+- The 3D PDF Extractor now creates its CAD fitting component cache only when it stores that component.
+
 ## 0.6.2 — 2026-12-29
 
 ### Fixed

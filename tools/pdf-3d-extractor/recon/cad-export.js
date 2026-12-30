@@ -59,7 +59,7 @@
   let probing = null;
   const probeKernelCache = () => {
     if (probing || !WASM_URL || typeof caches === 'undefined' || !caches || !caches.open) return probing;
-    probing = caches.open(CACHE_NAME).then((c) => c.match(WASM_URL)).then((r) => { cacheProbe = !!(r && r.ok); }, () => { cacheProbe = null; })
+    probing = Promise.resolve().then(() => caches.match(WASM_URL, { cacheName: CACHE_NAME })).then((r) => { cacheProbe = !!(r && r.ok); }, () => { cacheProbe = null; })
       .then(() => { probing = null; return cacheProbe; });
     return probing;
   };
