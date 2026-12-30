@@ -1,6 +1,6 @@
 # Warp Works Lab
 
-Version **0.6.1**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
+Version **0.6.2**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
 
 Plain HTML, CSS, and JavaScript. No build step is needed to serve the published files. There are no analytics, cookies, or third-party requests. The site pages use a light theme and follow the visitor's dark-mode preference; the tools use a light theme. Motion stops when reduced motion is requested.
 
@@ -31,7 +31,7 @@ Free for personal use. Commercial use requires a license. See the license terms 
 
 The build guide is under Engineering & Design at /engineering/esp32-rgb-bridge/ and is listed in the sitemap.
 
-The ESP32 guide links to the public firmware repository at https://github.com/tommyjarvis-a/esp32-rgb-bridge (html attribute data-firmware-repo="on"). Release with python3 scripts/pre_release_check.py --repo-links-on.
+The ESP32 guide links to the public firmware repository at https://github.com/tommyjarvis-a/esp32-rgb-bridge (html attribute data-firmware-repo="on").
 
 ## Run locally
 
@@ -46,7 +46,7 @@ Open http://127.0.0.1:8766/. Serve over HTTPS or localhost for the service worke
 - Edit the HTML file for each page. Update the description metadata and web manifest when changing descriptions.
 - The wordmark and patch are unchanged SVG artwork from the Warp Works Lab brand kit. Keep their proportions, colors, minimum sizes, and clear space.
 - Preserve the light and dark image pairs when replacing a header logo.
-- When changing published files, set CACHE_NAME in sw.js to a new value so returning visitors replace their offline cache. Tool files and guide assets are also refreshed in the background while online.
+- When changing published files, set CACHE_NAME in sw.js to a new value so returning visitors replace their offline cache. Tool pages, scripts, styles and manifests load from the network first and use the cache when offline. Tool and guide assets are cached without query strings. Guide assets and tool images also refresh in the background while online. If the CAD fitting component changes, update KERNEL_TAG in sw.js to match tools/pdf-3d-extractor/recon/cad-export.js.
 - Social preview metadata points to https://warpworkslab.com/og-image.png.
 
 ## Install

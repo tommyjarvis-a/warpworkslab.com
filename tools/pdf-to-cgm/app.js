@@ -6,7 +6,7 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
   }
 
-  // --- Simplex/CAD Single-Stroke Vector Font for Text-to-Path ---
+  // --- Single-stroke vector font for Text-to-Path ---
   // Coordinates in [0..10] x [0..14] cell, baseline at y=0, cap-height y=10
   const STROKE_GLYPHS = {
     "A": [[[0,0],[5,10],[10,0]],[[2,4],[8,4]]],

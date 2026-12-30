@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.2 — 2026-12-29
+
+### Fixed
+
+- Tool pages, scripts, styles and manifests now load the latest copy on the first visit after an update, and remain available offline.
+- Tool and guide assets are cached once regardless of query string, preventing duplicate offline cache entries.
+- Clarified the origin of the Image to DXF tracing worker and the PDF to CGM text glyphs, both original Warp Works Lab work.
+- Removed the README reference to a release script that is not published.
+
+### Added
+
+- Added canonical links to the three tool pages.
+
 ## 0.6.1 — 2026-12-29
 
 ### Fixed

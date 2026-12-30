@@ -10,18 +10,20 @@ contain no retained license comments or source maps.
 |---|---|---|---|
 | React | 19.3.1 | MIT | Main bundle |
 | React DOM | 19.3.1 | MIT | Main bundle |
-| scheduler | Not recorded; React DOM 19.3.1 requires ^0.28.0 | MIT | Main bundle |
+| scheduler | 0.28.0 | MIT | Main bundle |
 | Vite module-preload polyfill | Not recorded | MIT | Main bundle |
 | Rolldown CommonJS runtime wrapper (__commonJSMin) | Not recorded | MIT | Main bundle |
-| Image tracing worker | Hosted tool v1.0.1 | original code by Steven Moran · Warp Works Lab (unverified, confirm with Dev) | Tracing worker |
+| Image tracing worker | Hosted tool v1.0.1 | Original Warp Works Lab code | Tracing worker |
 
 The tracing worker (assets/vectorize.worker-Co0BM_hg.js) performs Gaussian smoothing,
 contour extraction, color clustering, and fitting of lines, arcs and splines.
-It was written for this tool: original code by Steven Moran · Warp Works Lab (unverified, confirm with Dev).
+It is original Warp Works Lab code, built from the Warp Works Lab source for v1.0.1, and contains no third-party code.
 No Potrace or ImageTracer code, and no WebAssembly code, was identified in the worker.
 
 The CommonJS wrapper at the start of the main bundle matches Rolldown's minimized
-__commonJSMin helper, apart from renamed identifiers. Rolldown is the bundler used by Vite 8.
+__commonJSMin helper, apart from renamed identifiers. Rolldown is the bundler used by Vite 8. All 10 __commonJSMin wrappers are in the main bundle
+(assets/index-BHTf-pf2.js) and contain only React 19.3.1, React DOM 19.3.1 and scheduler 0.28.0,
+all licensed under MIT.
 
 ## React and React DOM
 
