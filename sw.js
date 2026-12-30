@@ -1,18 +1,33 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.4";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.5";
 /* Use a saved tool page or asset if the network has not responded by then. */
 const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Cached tool subresources wait less, so a slow page does not spend the full timeout twice. */
 const TOOL_SUBRESOURCE_TIMEOUT_MS = 1000;
 /* After a tool page itself falls back to its saved copy, its cached files are served straight away. */
 const TOOL_FALLBACK_WINDOW_MS = 15000;
-let toolPageFallbackAt = 0;
-function toolPageRecentlyFellBack() {
-  return toolPageFallbackAt > 0 && Date.now() - toolPageFallbackAt < TOOL_FALLBACK_WINDOW_MS;
+const toolPageFallbacks = new Map();
+function markToolPageFallback(client) {
+  if (!client) return;
+  const now = Date.now();
+  toolPageFallbacks.forEach(function (at, id) {
+    if (now - at >= TOOL_FALLBACK_WINDOW_MS) toolPageFallbacks.delete(id);
+  });
+  toolPageFallbacks.set(client, now);
+}
+function toolPageRecentlyFellBack(client) {
+  if (!client || !toolPageFallbacks.has(client)) return false;
+  if (Date.now() - toolPageFallbacks.get(client) < TOOL_FALLBACK_WINDOW_MS) return true;
+  toolPageFallbacks.delete(client);
+  return false;
+}
+function clearToolPageFallback(client) {
+  if (client) toolPageFallbacks.delete(client);
 }
 /* Site pages. Each is cached on its own so an offline visit gets that page, not the homepage. */
 const PAGES = ["/", "/3d-printing/", "/engineering/", "/diy/", "/shop/", "/diy/esp32-rgb-bridge/",
+  "/engineering/esp32-rgb-bridge/",
   "/tools/pdf-3d-extractor/", "/tools/image-to-dxf/", "/tools/pdf-to-cgm/"];
 const GUIDE_ASSETS = [
   "/assets/guide-theme.css",
@@ -107,7 +122,20 @@ const PRECACHE = [
   "/icon-192.png",
   "/icon-512.png",
   "/icon-maskable-512.png"
-].concat(PAGES.filter(function (p) { return p !== "/"; })).concat(GUIDE_ASSETS).concat(TOOL_SHELL);
+].concat(PAGES.filter(function (p) { return p !== "/"; })).concat(GUIDE_ASSETS).concat([
+  "/assets/engineering-esp32-rgb-bridge/board-installed-320.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-installed-480.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-installed-640.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-installed-720.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-usb-power-320.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-usb-power-480.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-usb-power-640.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-usb-power-900.webp",
+  "/assets/engineering-esp32-rgb-bridge/lights-at-night-320.webp",
+  "/assets/engineering-esp32-rgb-bridge/lights-at-night-480.webp",
+  "/assets/engineering-esp32-rgb-bridge/lights-at-night-640.webp",
+  "/assets/engineering-esp32-rgb-bridge/lights-at-night-968.webp"
+]).concat(TOOL_SHELL);
 
 function pageKey(pathname) {
   if (pathname === "/index.html") return "/";
@@ -192,7 +220,7 @@ function networkWithTimeout(network, lookup, onError, timeoutMs, onTimeoutFallba
     const timer = setTimeout(async function () {
       let cached = null;
       try { cached = await lookup(); } catch (error) { /* Keep waiting for the network. */ }
-      if (cached) {
+      if (cached && !settled) {
         if (onTimeoutFallback) onTimeoutFallback();
         finish(resolve, revalidated(cached));
       }
@@ -209,25 +237,51 @@ function networkWithTimeout(network, lookup, onError, timeoutMs, onTimeoutFallba
 }
 
 /* Cache writes are ordered per normalized key. A slow older response must not
-   overwrite a newer copy that was stored, or requested, after it. In-memory only. */
+   overwrite a newer copy. Only successful or already cached entries are recorded,
+   and each key is removed once none of its requests remain in flight. */
 const latestWrite = new Map();
 const writeChains = new Map();
+const inFlightWrites = new Set();
 let writeCounter = 0;
 
 function beginWrite(key) {
+  if (!key) return null;
   writeCounter += 1;
-  latestWrite.set(key, writeCounter);
-  return writeCounter;
+  const token = { key: key, seq: writeCounter, writing: null, done: false };
+  inFlightWrites.add(token);
+  return token;
 }
 
-function putIfLatest(cache, key, response, seq) {
+function noteCached(token, cached) {
+  if (token && cached && !token.done && !latestWrite.has(token.key)) latestWrite.set(token.key, 0);
+}
+
+function putIfLatest(cache, key, response, token) {
+  const seq = token.seq;
+  if (seq >= (latestWrite.get(key) || 0)) latestWrite.set(key, seq);
   const previous = writeChains.get(key) || Promise.resolve();
+  const copy = response;
   const next = previous.then(function () {
     if (seq < (latestWrite.get(key) || 0)) return undefined;
-    return cache.put(key, response);
+    return cache.put(key, copy);
   }).catch(function () { /* Storage may be full. */ });
   writeChains.set(key, next);
+  token.writing = next;
   return next;
+}
+
+function finishWrite(token) {
+  if (!token || token.done) return Promise.resolve();
+  return Promise.resolve(token.writing).then(function () {
+    if (token.done) return;
+    token.done = true;
+    inFlightWrites.delete(token);
+    for (const other of inFlightWrites) {
+      if (other.key === token.key) return;
+    }
+    latestWrite.delete(token.key);
+    writeChains.delete(token.key);
+  });
 }
 
 self.addEventListener("fetch", function (event) {
@@ -238,18 +292,26 @@ self.addEventListener("fetch", function (event) {
   if (request.mode === "navigate") {
     const key = pageKey(url.pathname);
     if (url.pathname.startsWith("/tools/")) {
-      const seq = key ? beginWrite(key) : 0;
+      const client = event.resultingClientId || event.clientId || "";
+      const seq = key ? beginWrite(key) : null;
       let savedCache = null;
       const cacheReady = caches.open(CACHE_NAME).then(function (cache) { savedCache = cache; return cache; });
       const network = cacheReady.then(async function () {
         const response = await fetch(request, { cache: "no-cache" });
         let writing = null;
-        if (response.ok && key) writing = putIfLatest(savedCache, key, response.clone(), seq);
+        if (response.ok && key) {
+          writing = putIfLatest(savedCache, key, response.clone(), seq);
+          clearToolPageFallback(client);
+        }
         return { response: response, writing: writing };
       });
-      event.waitUntil(network.then(function (result) { return result.writing; }).catch(function () { /* Offline or storage unavailable. */ }));
+      event.waitUntil(network.then(function (result) { return result.writing; })
+        .catch(function () { /* Offline or storage unavailable. */ })
+        .then(function () { return finishWrite(seq); }));
       async function lookup() {
-        return key ? (await cacheReady).match(key) : null;
+        const cached = key ? await (await cacheReady).match(key) : null;
+        noteCached(seq, cached);
+        return cached;
       }
       event.respondWith(networkWithTimeout(
         network.then(async function (result) {
@@ -267,24 +329,35 @@ self.addEventListener("fetch", function (event) {
           throw error;
         },
         TOOL_NETWORK_TIMEOUT_MS,
-        function () { toolPageFallbackAt = Date.now(); }
+        function () { markToolPageFallback(client); }
       ));
       return;
     }
-    const seq = key ? beginWrite(key) : 0;
-    event.respondWith((async function () {
-      const cache = await caches.open(CACHE_NAME);
+    const seq = key ? beginWrite(key) : null;
+    const navigation = (async function () {
       try {
-        const response = await fetch(request);
-        if (response.ok && key) event.waitUntil(putIfLatest(cache, key, response.clone(), seq));
-        return response;
-      } catch (error) {
-        // Offline: serve this page if it is cached. Unknown paths keep their network error.
-        const cached = key ? await cache.match(key) : null;
-        if (cached) return revalidated(cached);
-        throw error;
+        const cache = await caches.open(CACHE_NAME);
+        try {
+          const response = await fetch(request);
+          if (response.ok && key) {
+            event.waitUntil(putIfLatest(cache, key, response.clone(), seq));
+          }
+          return response;
+        } catch (error) {
+          // Offline: serve this page if it is cached. Unknown paths keep their network error.
+          const cached = key ? await cache.match(key) : null;
+          noteCached(seq, cached);
+          if (cached) return revalidated(cached);
+          throw error;
+        }
+      } finally {
+        if (seq) {
+          const done = finishWrite(seq);
+          try { event.waitUntil(done); } catch (error) { /* The event may already have finished. */ }
+        }
       }
-    })());
+    })();
+    event.respondWith(navigation);
     return;
   }
 
@@ -299,11 +372,16 @@ self.addEventListener("fetch", function (event) {
       } catch (error) { /* Cache Storage unavailable. */ }
       if (cached) return cached;
       const seq = beginWrite(KERNEL_KEY);
-      const response = await fetch(request, { cache: "no-cache" });
-      if (response.ok && cache) {
-        event.waitUntil(putIfLatest(cache, KERNEL_KEY, response.clone(), seq));
+      try {
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response.ok && cache) {
+          event.waitUntil(putIfLatest(cache, KERNEL_KEY, response.clone(), seq));
+        }
+        return response;
+      } finally {
+        const done = finishWrite(seq);
+        try { event.waitUntil(done); } catch (error) { /* The event may already have finished. */ }
       }
-      return response;
     })());
     return;
   }
@@ -313,6 +391,7 @@ self.addEventListener("fetch", function (event) {
     GUIDE_ASSETS.includes(url.pathname);
   if (toolAsset || guideAsset) {
     const key = assetKey(url.pathname);
+    const client = event.clientId || "";
     const networkFirst = toolAsset && (
       /\.(html?|js|mjs|css|json|webmanifest)$/i.test(url.pathname) ||
       url.pathname.endsWith("/") || !!pageKey(url.pathname) ||
@@ -321,20 +400,30 @@ self.addEventListener("fetch", function (event) {
     const seq = beginWrite(key);
     let resolveRefresh;
     const refreshDone = new Promise(function (resolve) { resolveRefresh = resolve; });
+    let finished = false;
+    function endRefresh() {
+      if (finished) return;
+      finished = true;
+      finishWrite(seq).then(resolveRefresh, resolveRefresh);
+    }
     event.waitUntil(refreshDone);
 
     event.respondWith((async function () {
       let cache = null;
       async function lookup() {
-        try { return cache ? await cache.match(key) : null; }
-        catch (error) { return null; }
+        try {
+          const cached = cache ? await cache.match(key) : null;
+          noteCached(seq, cached);
+          return cached;
+        } catch (error) { return null; }
       }
       try { cache = await caches.open(CACHE_NAME); } catch (error) { /* Cache Storage unavailable. */ }
 
       async function refresh() {
         const response = await fetch(request, { cache: "no-cache" });
-        if (response.ok && cache) {
-          await putIfLatest(cache, key, response.clone(), seq);
+        if (response.ok) {
+          if (cache) await putIfLatest(cache, key, response.clone(), seq);
+          if (toolAsset) clearToolPageFallback(client);
         } else if (response.status >= 500) {
           const cached = await lookup();
           if (cached) return cached;
@@ -344,8 +433,8 @@ self.addEventListener("fetch", function (event) {
 
       if (networkFirst) {
         const network = refresh();
-        network.then(resolveRefresh, resolveRefresh);
-        if (toolAsset && toolPageRecentlyFellBack()) {
+        network.then(endRefresh, endRefresh);
+        if (toolAsset && toolPageRecentlyFellBack(client)) {
           const cached = await lookup();
           if (cached) {
             network.catch(function () { /* The saved copy is already being served. */ });
@@ -365,7 +454,7 @@ self.addEventListener("fetch", function (event) {
       }
 
       // Images, fonts and other static assets remain available from the cache.
-      const refreshPromise = refresh().finally(resolveRefresh);
+      const refreshPromise = refresh().finally(endRefresh);
       refreshPromise.catch(function () { /* Offline requests use the cached copy. */ });
       const cached = await lookup();
       if (cached) return cached;

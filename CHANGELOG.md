@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.5 — 2026-12-29
+
+### Changed
+
+- The build guide's assembled kit description now reads "Flashed, in a printed enclosure, with a USB data cable."
+- DIY, 3D printing, Engineering & Design and Shop now use their own page titles when shared.
+
+### Fixed
+
+- The old address of the build guide now redirects to the guide even when offline.
+- The photos in the build guide and on the DIY and home pages are saved for offline use as soon as the site saves its files.
+- A slow connection in one browser tab no longer makes another tab show saved copies of tool files.
+- The site's offline storage now clears its tracking of saved files once requests finish, and does not keep tracking missing files.
+
 ## 0.6.4 — 2026-12-29
 
 ### Added
