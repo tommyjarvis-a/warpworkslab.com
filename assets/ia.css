@@ -646,43 +646,15 @@ html[data-legal-review="on"] [data-legal-review]::before {
 }
 .tool-license p { max-width: 68ch; }
 
-/* 0.6.4: four homepage cards, DIY photo card, DIY page, Engineering cross-link */
+/* 0.6.4: four homepage cards, DIY page, Engineering cross-link */
 @media (min-width: 1001px) {
   .chapter-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
   .chapter:last-child { grid-column: auto; }
 }
-.chapter-photo .chapter-link { padding: 0 0 28px; overflow: hidden; }
-.chapter-photo .chapter-img { display: block; width: 100%; height: 140px; object-fit: cover; object-position: center 55%; }
-.chapter-photo .tag, .chapter-photo .chapter-name, .chapter-photo .chapter-line, .chapter-photo .chapter-go { margin-left: 28px; margin-right: 28px; }
-.chapter-photo .tag { margin-top: 22px; }
 @media (min-width: 1001px) {
   .chapter-list { grid-auto-rows: 1fr; align-items: stretch; }
-  .chapter-photo .chapter-link {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    grid-template-rows: auto auto 1fr auto;
-    position: relative;
-    padding: 0;
-  }
-  .chapter-photo .chapter-img {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 40%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 30% center;
-  }
-  .chapter-photo .tag, .chapter-photo .chapter-name, .chapter-photo .chapter-line, .chapter-photo .chapter-go {
-    grid-column: 2;
-    margin-left: 24px;
-    margin-right: 24px;
-  }
-  .chapter-photo .tag { grid-row: 1; margin-top: 28px; justify-self: start; }
-  .chapter-photo .chapter-name { grid-row: 2; }
-  .chapter-photo .chapter-line { grid-row: 3; align-self: start; }
-  .chapter-photo .chapter-go { grid-row: 4; margin-bottom: 28px; }
 }
 @media (max-width: 1000px) {
   .chapter-list { grid-template-columns: minmax(0, 1fr); }
@@ -690,17 +662,10 @@ html[data-legal-review="on"] [data-legal-review]::before {
 .diy-cross { font-size: 18px; line-height: 1.5; }
 .diy-cross a { color: var(--fg); font-weight: 600; text-underline-offset: .22em; }
 .diy-cross a:hover { background: var(--amber); color: var(--ink); }
-.diy-build { grid-template-columns: minmax(0, 320px) minmax(0, 1fr) auto; }
-.diy-build-img { width: 100%; height: auto; aspect-ratio: 968 / 432; object-fit: cover; }
 .diy-build h2 { font-family: "Chakra Petch", Arial, sans-serif; font-size: 25px; line-height: 1.2; margin: 10px 0 8px; }
 .diy-tags { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 .diy-more { margin-top: 28px; font-size: 18px; line-height: 1.5; }
 .diy-more a { color: var(--fg); text-underline-offset: .22em; }
-@media (max-width: 760px) {
-  .chapter-photo .tag, .chapter-photo .chapter-name, .chapter-photo .chapter-line, .chapter-photo .chapter-go { margin-left: 22px; margin-right: 22px; }
-  .diy-build { grid-template-columns: minmax(0, 1fr); }
-}
-
 /* 0.6.4: align the inner-page logo and links with the page content on desktop. */
 @media (min-width: 1001px) {
   .inner-page .topnav {
@@ -831,14 +796,6 @@ html[data-legal-review="on"] [data-legal-review]::before {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .home .chapters .chapter-name { font-size: clamp(26px, 2vw, 30px); }
-  .home .chapters .chapter-photo .chapter-img { width: 36%; }
-  .home .chapters .chapter-photo .tag,
-  .home .chapters .chapter-photo .chapter-name,
-  .home .chapters .chapter-photo .chapter-line,
-  .home .chapters .chapter-photo .chapter-go {
-    margin-left: 20px;
-    margin-right: 20px;
-  }
 }
 
 /* ---------- 0.6.6: equal homepage cards, highlighted only on hover or focus ---------- */
@@ -1006,3 +963,22 @@ html[data-legal-review="on"] [data-legal-review]::before {
 
 /* Programmatic focus on a section reached from a menu link. */
 [data-menu-target]:focus { outline: none; }
+
+/* Shared ESP32 covers: homepage and DIY cards, and guide heroes. */
+.esp32-cover { display: block; min-width: 0; max-width: 100%; }
+.esp32-cover img { width: 100%; height: auto; box-sizing: border-box; border: 1px solid rgba(128, 128, 128, .45); border-radius: 2px; object-fit: cover; object-position: center; }
+.esp32-cover-card img { aspect-ratio: 1600 / 714; }
+h1.guide-heading { display: flex; flex-direction: row; align-items: center; gap: .25em; min-width: 0; text-wrap: balance; }
+h1.guide-heading .guide-heading-text { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+h1.guide-heading .guide-title-icon { flex: 0 0 auto; width: 1.4em; height: 1.4em; max-width: none; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; object-fit: contain; }
+@media (max-width: 600px) {
+  h1.guide-heading { align-items: flex-start; gap: .2em; }
+  h1.guide-heading .guide-title-icon { width: 1.35em; height: 1.35em; margin-top: -.08em; }
+}
+
+.chapter-cover .esp32-cover { margin-bottom: 22px; flex: none; }
+@media (min-width: 1001px) {
+  .diy-build { grid-template-columns: minmax(0, 400px) minmax(0, 1fr) auto; }
+  /* Let each row fit its content when the DIY card shows a full-width cover. */
+  .chapter-list:has(.chapter-cover) { grid-auto-rows: auto; }
+}

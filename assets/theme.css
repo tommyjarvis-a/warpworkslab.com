@@ -432,6 +432,20 @@ html:root[data-theme="dark"] :is(.nav-brand, .brand-area, .patch-frame) > img.lo
   html:root:not([data-theme="light"]) :is(.nav-brand, .brand-area, .patch-frame) > img.logo-white { display: block; }
 }
 
+/* ---------- Guide title icon follows the active site theme ---------- */
+h1.guide-heading .guide-icon-light { display: var(--logo-light-display, block); }
+h1.guide-heading .guide-icon-dark { display: var(--logo-dark-display, none); }
+
+/* ---------- Shared ESP32 covers follow the active site theme ---------- */
+html:root .esp32-cover > img.esp32-cover-light { display: block; }
+html:root .esp32-cover > img.esp32-cover-dark { display: none; }
+html:root[data-theme="dark"] .esp32-cover > img.esp32-cover-light { display: none; }
+html:root[data-theme="dark"] .esp32-cover > img.esp32-cover-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) .esp32-cover > img.esp32-cover-light { display: none; }
+  html:root:not([data-theme="light"]) .esp32-cover > img.esp32-cover-dark { display: block; }
+}
+
 /* ---------- Light hero colors ---------- */
 :root {
   --hero-light-bg: #FFFFFF;
@@ -488,6 +502,18 @@ html:root[data-theme="dark"] :is(.nav-brand, .brand-area, .patch-frame) > img.lo
   }
   :root:not([data-theme]) .home .art .wipe span { background: var(--hero-light-wipe); }
   :root:not([data-theme]) .home .art .scan-beam { border-top-color: var(--hero-light-scan-beam); }
+}
+
+/* ---------- Wide-screen hero extension follows the active theme ---------- */
+@media screen and (min-width: 1440px) {
+  :root[data-theme="light"] .home .stage {
+    background: var(--hero-light-bg);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .home .stage {
+      background: var(--hero-light-bg);
+    }
+  }
 }
 
 /* Menu and navigation underlines share thickness and offset. */

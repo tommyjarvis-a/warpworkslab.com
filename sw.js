@@ -1,6 +1,6 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.9";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.10";
 /* Use a saved tool page or asset if the network has not responded by then. */
 const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Cached tool subresources wait less, so a slow page does not spend the full timeout twice. */
@@ -141,7 +141,11 @@ const PRECACHE = [
   "/assets/engineering-esp32-rgb-bridge/lights-at-night-320.webp",
   "/assets/engineering-esp32-rgb-bridge/lights-at-night-480.webp",
   "/assets/engineering-esp32-rgb-bridge/lights-at-night-640.webp",
-  "/assets/engineering-esp32-rgb-bridge/lights-at-night-968.webp"
+  "/assets/engineering-esp32-rgb-bridge/lights-at-night-968.webp",
+  "/assets/covers/esp32/esp32-icon-light.svg",
+  "/assets/covers/esp32/esp32-icon-dark.svg",
+  "/assets/covers/esp32/esp32-cover-card-light-640.webp",
+  "/assets/covers/esp32/esp32-cover-card-dark-640.webp"
 ]).concat(TOOL_SHELL);
 
 function pageKey(pathname) {
@@ -388,6 +392,27 @@ self.addEventListener("fetch", function (event) {
       } finally {
         const done = finishWrite(seq);
         try { event.waitUntil(done); } catch (error) { /* The event may already have finished. */ }
+      }
+    })());
+    return;
+  }
+
+  // Precache one size of each shared cover; use it offline for other sizes.
+  const cover = url.pathname.match(/^\/assets\/covers\/esp32\/(esp32-cover-card-(?:light|dark))-(?:320|480|640|1600)\.webp$/);
+  if (cover) {
+    event.respondWith((async function () {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(url.pathname);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response.ok) return response;
+        const fallback = await cache.match("/assets/covers/esp32/" + cover[1] + "-640.webp");
+        return fallback || response;
+      } catch (error) {
+        const fallback = await cache.match("/assets/covers/esp32/" + cover[1] + "-640.webp");
+        if (fallback) return fallback;
+        throw error;
       }
     })());
     return;

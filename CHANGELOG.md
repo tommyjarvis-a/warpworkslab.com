@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.10 — 2026-12-30
+
+- Night photo moved from the DIY cards into the guide only.
+- Add a shared ESP32 board illustration with light and dark versions to the homepage DIY card and the DIY page card, and a small decorative version beside the ESP32 build guide title.
+- Keep all four sizes of the night photo available offline and clear caches saved by earlier versions.
+- Use Brand's dedicated SVG icon beside the ESP32 guide title, and keep it beside the balanced title on phones.
+- Make the homepage hero extend to both edges of wide windows in the active light or dark theme.
+- Keep the accessible names of the wordmarks, the hero patch, the navigation home link and the ESP32 covers in both light and dark mode.
+
 ## 0.6.9 — 2026-12-30
 
 - Add a light version of the animated homepage artwork, with the ink circular patch on a white panel.
@@ -55,7 +64,7 @@
 ### Changed
 
 - The homepage Engineering & Design text now points only to design services and custom tools.
-- The four homepage cards are about the same height on desktop, with the DIY photo beside its text.
+- The four homepage cards are about the same height on desktop, with the DIY card beside the others.
 - Engineering & Design now links to the DIY section instead of listing the build guide.
 - /engineering/esp32-rgb-bridge/ redirects to the guide's new address.
 
