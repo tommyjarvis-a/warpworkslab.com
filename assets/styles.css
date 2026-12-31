@@ -37,13 +37,13 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: var(--ink);
     --fg: var(--paper);
-    --muted: #C6C6C6;
-  --subline: #BBBBBB;
-    --line: #3E3E3E;
-    --panel-line: #3E3E3E;
+    --muted: #BCBCBC;
+    --subline: #BCBCBC;
+    --line: #707070;
+    --panel-line: #707070;
     color-scheme: dark;
   }
 }
@@ -794,9 +794,7 @@ img { height: auto; }
 }
 .home-projects a:hover { color: var(--ink); background: var(--amber); text-decoration-color: var(--ink); }
 .home-projects a:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
-@media (prefers-color-scheme: dark) {
-  .home-projects a:focus-visible { outline-color: var(--amber); }
-}
+
 @media (min-width: 1001px) {
   .home-projects { padding-inline: clamp(36px, 3.6vw, 60px); }
 }

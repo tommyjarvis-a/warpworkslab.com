@@ -44,7 +44,7 @@ html { scroll-padding-top: calc(var(--nav-h) + 12px); }
 .nav-list a[aria-current] { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: .45em; }
 .topnav a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 
-/* Grouped nav (option C) */
+/* Grouped navigation */
 .nav-groups { gap: 6px 40px; }
 .nav-group { display: flex; align-items: center; gap: 16px; }
 .nav-group-label {
@@ -142,7 +142,7 @@ html { scroll-padding-top: calc(var(--nav-h) + 12px); }
 .arrow { display: inline-block; margin-left: .35em; transition: transform .15s ease; }
 a:hover .arrow { transform: translateX(3px); }
 
-/* ---------- Option A: lead-in rows ---------- */
+/* ---------- Lead-in rows ---------- */
 .leads { border-top: 1px solid var(--fg); padding: 64px var(--gutter) 56px; }
 .leads-intro { max-width: 34ch; }
 .leads h2 {
@@ -176,7 +176,7 @@ a:hover .arrow { transform: translateX(3px); }
 .lead-row:hover .lead-name { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: .25em; }
 .lead-row:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 
-/* ---------- Option B: story homepage ---------- */
+/* ---------- Homepage story section ---------- */
 .story { padding: 72px var(--gutter) 40px; border-top: 1px solid var(--fg); }
 .story-text { max-width: 30em; }
 .story h2 {
@@ -221,7 +221,7 @@ a:hover .arrow { transform: translateX(3px); }
 .chapter-line { font-size: 18px; line-height: 1.45; color: var(--subline); max-width: 40ch; }
 .chapter-go { margin-top: auto; padding-top: 22px; font-size: 15px; font-weight: 600; }
 
-/* ---------- Option C: three-part homepage ---------- */
+/* ---------- Homepage sections ---------- */
 .parts { border-top: 1px solid var(--fg); }
 .part {
   display: grid;
@@ -258,7 +258,7 @@ a:hover .arrow { transform: translateX(3px); }
 .part-dark { background: var(--ink); color: var(--paper); --subline: #C6C6C6; --line: #3E3E3E; border-bottom-color: #3E3E3E; }
 .part-dark a:focus-visible { outline-color: var(--paper); }
 
-/* ---------- Inner pages (B, C) ---------- */
+/* ---------- Inner pages ---------- */
 .page-head { padding: 56px var(--gutter) 8px; }
 .page-head h1 {
   font-family: "Chakra Petch", Arial, sans-serif;
@@ -338,7 +338,7 @@ a:hover .arrow { transform: translateX(3px); }
 }
 .ph-note { font-size: 13px; }
 
-/* Shop page (C) */
+/* Shop page */
 .shop-block + .shop-block { border-top: 1px solid var(--fg); }
 .subnav { padding: 18px var(--gutter) 0; }
 .subnav ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1440px; display: flex; flex-wrap: wrap; gap: 8px 26px; }
@@ -411,7 +411,7 @@ a:hover .arrow { transform: translateX(3px); }
 .diy-teaser:hover h4 { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: .25em; }
 .diy-teaser:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
 
-/* Option C dropdowns (details/summary, keyboard accessible, no script) */
+/* Navigation dropdowns (details/summary, keyboard accessible, no script) */
 .nav-dd { position: relative; }
 .nav-dd summary {
   list-style: none;
@@ -453,7 +453,7 @@ a:hover .arrow { transform: translateX(3px); }
   .diy-teaser h4 { font-size: 23px; }
 }
 
-/* C: dropdown nav on desktop, inline grouped scroll bar on small screens */
+/* Dropdown navigation on desktop, inline grouped scroll bar on small screens */
 .nav-mobile { display: none; }
 @media (max-width: 1000px) {
   .nav-desktop { display: none; }
@@ -884,12 +884,7 @@ html[data-legal-review="on"] [data-legal-review]::before {
   .home .chapters .chapter-link:hover .arrow { color: var(--amber); transform: none; }
 }
 
-@media (prefers-color-scheme: dark) {
-  .home .chapters .chapter-link:focus-visible { border-color: var(--amber); }
-  @media (hover: hover) {
-    .home .chapters .chapter-link:hover { border-color: var(--amber); }
-  }
-}
+
 
 @media (prefers-reduced-motion: no-preference) {
   .home .chapters .chapter-link {
@@ -912,7 +907,7 @@ html[data-legal-review="on"] [data-legal-review]::before {
   }
 }
 
-/* ---------- 0.6.6 option B: site menu ---------- */
+/* ---------- Site menu ---------- */
 .site-menu { display: none; }
 @media (min-width: 601px) {
   .site-menu {
@@ -1020,11 +1015,9 @@ html[data-legal-review="on"] [data-legal-review]::before {
   .site-menu-panel { right: var(--gutter); }
   .topnav .site-menu { flex: none; }
 }
-@media (prefers-color-scheme: dark) {
-  .topnav .site-menu-button:focus-visible { outline-color: var(--amber); }
-}
 
-/* Option B: one filled menu-button pattern on desktop, tablet and phone. */
+
+/* Filled menu buttons on desktop, tablet and phone. */
 @media (max-width: 600px) {
   .topnav .phone-menu > summary {
     background: var(--fg);
@@ -1035,5 +1028,18 @@ html[data-legal-review="on"] [data-legal-review]::before {
     background: var(--bg);
     border-color: var(--fg);
     color: var(--fg);
+  }
+}
+
+/* Touch tablets need larger targets in the site menu. */
+@media (pointer: coarse) {
+  .topnav .site-menu-list a {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .topnav .theme-toggle {
+    min-height: 44px;
+    min-width: 44px;
+    box-sizing: border-box;
   }
 }

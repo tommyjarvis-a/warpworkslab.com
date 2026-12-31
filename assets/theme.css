@@ -1,0 +1,338 @@
+/* 0.6.7 theme toggle and dark theme.
+   Dark tokens copied from the brand kit: kit/web/theme-dark.css. */
+/* ---------- BEGIN dark theme tokens (Brand & Content) ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111;              /* page, ink */
+  --surface: #111111;         /* cards/panels at rest, edged with --border */
+  --surface-hover: #FFFFFF;   /* card hover/focus inverts: paper bg ... */
+  --text-on-hover: #111111;   /* ... with ink text */
+  --fg: #FFFFFF;              /* body text, 18.9:1 on bg */
+  --muted: #BCBCBC;           /* paper 72%, 9.9:1 on bg */
+  --border: #707070;          /* paper 40%, 3.9:1 on bg */
+  --divider: #FFB020;         /* amber rules stay amber */
+  --accent: #FFB020;          /* amber, 10.3:1 on bg; never on logos, never text on paper */
+  --link: #FFFFFF;            /* underlined */
+  --link-hover-fg: #111111;   /* ink on amber, 10.3:1 */
+  --link-hover-bg: #FFB020;
+  --focus: #FFB020;           /* 2px ring */
+  --tag-bg: #FFB020;          /* "Coming soon": ink on amber */
+  --tag-fg: #111111;
+  --tag-outline: #FFFFFF;
+  --code-bg: #242424;         /* paper 8% */
+  --code-fg: #FFFFFF;         /* 15.5:1 on code-bg */
+  --code-border: #707070;
+  --theme-color: #111111;     /* <meta name="theme-color"> */
+  /* Existing site and guide names mapped to the Brand tokens. */
+  --subline: var(--muted);
+  --line: var(--border);
+  --panel-line: var(--border);
+  --control-border: var(--border);
+  --input-bg: var(--bg);
+  --shadow-menu: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111111;              /* page, ink */
+    --surface: #111111;         /* cards/panels at rest, edged with --border */
+    --surface-hover: #FFFFFF;   /* card hover/focus inverts: paper bg ... */
+    --text-on-hover: #111111;   /* ... with ink text */
+    --fg: #FFFFFF;              /* body text, 18.9:1 on bg */
+    --muted: #BCBCBC;           /* paper 72%, 9.9:1 on bg */
+    --border: #707070;          /* paper 40%, 3.9:1 on bg */
+    --divider: #FFB020;         /* amber rules stay amber */
+    --accent: #FFB020;          /* amber, 10.3:1 on bg; never on logos, never text on paper */
+    --link: #FFFFFF;            /* underlined */
+    --link-hover-fg: #111111;   /* ink on amber, 10.3:1 */
+    --link-hover-bg: #FFB020;
+    --focus: #FFB020;           /* 2px ring */
+    --tag-bg: #FFB020;          /* "Coming soon": ink on amber */
+    --tag-fg: #111111;
+    --tag-outline: #FFFFFF;
+    --code-bg: #242424;         /* paper 8% */
+    --code-fg: #FFFFFF;         /* 15.5:1 on code-bg */
+    --code-border: #707070;
+    --theme-color: #111111;     /* <meta name="theme-color"> */
+    /* Existing site and guide names mapped to the Brand tokens. */
+    --subline: var(--muted);
+    --line: var(--border);
+    --panel-line: var(--border);
+    --control-border: var(--border);
+    --input-bg: var(--bg);
+    --shadow-menu: none;
+  }
+}
+/* ---------- END dark theme tokens ---------- */
+
+:root[data-theme="light"] { color-scheme: light; }
+
+/* Dark component styles. theme-init.js resolves the visitor's choice or system default before paint. */
+html:root[data-theme="dark"] body *, P body *::before, P body *::after { box-shadow: none; text-shadow: none; }
+html:root[data-theme="dark"] body img { filter: none; }
+
+/* Dividers and panels that remain ink. */
+html:root[data-theme="dark"] :is(.topnav, .story, .footer, .hint, .leads, .parts, .next-prev, .eng, .shop-group, .offerings) { border-color: var(--border); }
+html:root[data-theme="dark"] #merch { border-color: var(--border); }
+html:root[data-theme="dark"] .home .site-main::after { background: var(--divider); }
+html:root[data-theme="dark"] .art { outline: 1px solid var(--border); outline-offset: -1px; }
+html:root[data-theme="dark"] :is(.service, .part-dark) {
+  --bg: var(--ink); --fg: var(--paper); --surface: var(--ink);
+  --muted: #BCBCBC; --subline: #BCBCBC; --line: #707070;
+  background: var(--ink); color: var(--paper);
+  outline: 1px solid #707070; outline-offset: -1px;
+}
+html:root[data-theme="dark"] .part-dark { border-bottom-color: #707070; }
+
+/* Links */
+html:root[data-theme="dark"] .page a:not(:is(.chapter-link, .diy-teaser, .lead-row, .btn, .skip-link, .guide-path-main a, .guide-home)) {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+}
+html:root[data-theme="dark"] .guide-page .guide-nav a { text-decoration-line: none; }
+html:root[data-theme="dark"] .guide-page .guide-nav a[aria-current] { text-decoration-line: underline; }
+
+/* Cards at rest */
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card, .merch-card, .guide-path-card),
+html:root[data-theme="dark"] #merch .merch-card {
+  background: var(--surface); color: var(--fg); border: 1px solid var(--border);
+}
+
+/* Cards invert on keyboard focus or hover. */
+
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card:not(.product-card-lead), .merch-card, .guide-path-card):is(:focus-within, :focus-visible) {
+  --bg: var(--paper); --fg: var(--ink); --surface: var(--paper);
+  --muted: #444444; --subline: #444444; --link: var(--ink);
+  background: var(--surface-hover); color: var(--text-on-hover); border-color: var(--paper);
+}
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card:not(.product-card-lead), .merch-card, .guide-path-card):is(:focus-within, :focus-visible) :is(h1, h2, h3, h4, h5, p, span, li, a, figcaption, div, strong, em, code) {
+  color: var(--ink);
+}
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card:not(.product-card-lead), .merch-card, .guide-path-card):is(:focus-within, :focus-visible) .arrow { color: var(--ink); }
+
+html:root[data-theme="dark"] #merch .merch-card:is(:focus-within, :focus-visible) {
+  --bg: var(--paper); --fg: var(--ink); --surface: var(--paper);
+  --muted: #444444; --subline: #444444; --link: var(--ink);
+  background: var(--surface-hover); color: var(--text-on-hover); border-color: var(--paper);
+}
+html:root[data-theme="dark"] #merch .merch-card:is(:focus-within, :focus-visible) :is(h1, h2, h3, h4, h5, p, span, li, a, figcaption, div, strong, em, code) {
+  color: var(--ink);
+}
+html:root[data-theme="dark"] #merch .merch-card:is(:focus-within, :focus-visible) .arrow { color: var(--ink); }
+
+@media (hover: hover) {
+
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card:not(.product-card-lead), .merch-card, .guide-path-card):hover {
+  --bg: var(--paper); --fg: var(--ink); --surface: var(--paper);
+  --muted: #444444; --subline: #444444; --link: var(--ink);
+  background: var(--surface-hover); color: var(--text-on-hover); border-color: var(--paper);
+}
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card:not(.product-card-lead), .merch-card, .guide-path-card):hover :is(h1, h2, h3, h4, h5, p, span, li, a, figcaption, div, strong, em, code) {
+  color: var(--ink);
+}
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card:not(.product-card-lead), .merch-card, .guide-path-card):hover .arrow { color: var(--ink); }
+
+html:root[data-theme="dark"] #merch .merch-card:hover {
+  --bg: var(--paper); --fg: var(--ink); --surface: var(--paper);
+  --muted: #444444; --subline: #444444; --link: var(--ink);
+  background: var(--surface-hover); color: var(--text-on-hover); border-color: var(--paper);
+}
+html:root[data-theme="dark"] #merch .merch-card:hover :is(h1, h2, h3, h4, h5, p, span, li, a, figcaption, div, strong, em, code) {
+  color: var(--ink);
+}
+html:root[data-theme="dark"] #merch .merch-card:hover .arrow { color: var(--ink); }
+
+}
+
+html:root[data-theme="dark"] .page .product-card-lead, P .page .product-card-lead:is(:hover, :focus-within) {
+  background: var(--ink); color: var(--paper); border: 1px solid var(--border);
+}
+html:root[data-theme="dark"] .guide-page .guide-path-card.guide-path-main a {
+  background: var(--primary-bg); color: var(--primary-fg);
+}
+html:root[data-theme="dark"] .guide-page .guide-path-card.guide-path-main:is(:focus-within) a {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+@media (hover: hover) {
+  html:root[data-theme="dark"] .guide-page .guide-path-card.guide-path-main:hover a {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+  }
+}
+html:root[data-theme="dark"] .guide-page .guide-path-card:is(:focus-within, :hover) p.guide-kit {
+  background: var(--paper); color: var(--ink); border-color: #707070;
+}
+
+/* Link hover: ink on amber. Cards and logos are excluded. */
+html:root[data-theme="dark"] body :is(.page, .topnav) a:hover:not(:is(.chapter-link, .diy-teaser, .nav-brand, .skip-link)),
+html:root[data-theme="dark"] body.guide-page .page .guide-path-card.guide-path-main a:hover {
+  background-color: var(--link-hover-bg);
+  color: var(--link-hover-fg);
+  text-decoration-color: var(--link-hover-fg);
+}
+html:root[data-theme="dark"] body :is(.page, .topnav) a:hover:not(:is(.chapter-link, .diy-teaser, .nav-brand, .skip-link)) :is(span, h2, h3, h4, p) {
+  color: var(--link-hover-fg);
+  text-decoration-color: var(--link-hover-fg);
+}
+html:root[data-theme="dark"] .page .btn:hover,
+html:root[data-theme="dark"] body .topnav .site-menu-button:hover {
+  background: var(--link-hover-bg); color: var(--link-hover-fg);
+}
+
+/* Coming-soon badges */
+html:root[data-theme="dark"] .page :is(.tag:not(.tag-free), .status, .merch-status),
+html:root[data-theme="dark"] #merch .merch-status,
+html:root[data-theme="dark"] .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card, .merch-card):is(:hover, :focus-within, :focus-visible) :is(.tag:not(.tag-free), .status, .merch-status),
+html:root[data-theme="dark"] #merch .merch-card:is(:hover, :focus-within) .merch-status,
+html:root[data-theme="dark"] body .page a:hover:not(:is(.chapter-link, .diy-teaser)) :is(.tag:not(.tag-free), .status) {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  outline: 1px solid var(--tag-outline);
+  outline-offset: 0;
+  padding: 3px 8px;
+  white-space: normal;
+}
+html:root[data-theme="dark"] .page .product-card-lead .status { justify-self: start; }
+html:root[data-theme="dark"] .page .tag:not(.tag-free)::before,
+html:root[data-theme="dark"] .page .status .status-mark,
+html:root[data-theme="dark"] #merch .merch-status span { display: none; }
+
+/* Guide panels, code and menus */
+html:root[data-theme="dark"] .guide-page :is(.guide-kit, .placeholder, .guide-disclaimer, .guide-security),
+html:root[data-theme="dark"] .ww-theme .ww-panel {
+  background: var(--surface); border-color: var(--border);
+}
+html:root[data-theme="dark"] .guide-page :is(.guide-disclaimer, .guide-security) { border-top-color: var(--divider); }
+html:root[data-theme="dark"] body :is(.ww-theme, .guide-page) pre,
+html:root[data-theme="dark"] .guide-page #step-home-assistant pre {
+  background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--code-border);
+}
+html:root[data-theme="dark"] body .page pre :is(code, code *) { background: transparent; color: var(--code-fg); }
+html:root[data-theme="dark"] body.guide-page :not(pre) > code { background: var(--code-bg); color: var(--code-fg); }
+html:root[data-theme="dark"] body.guide-page :is(.guide-path-card:focus-within, .guide-path-card:hover) :not(pre) > code {
+  background: transparent; color: var(--ink);
+}
+html:root[data-theme="dark"] .ww-theme .ww-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); border-color: var(--paper); }
+html:root[data-theme="dark"] .site-menu-panel { background: var(--bg); color: var(--fg); border-color: var(--border); }
+html:root[data-theme="dark"] .topnav .phone-list { background: var(--bg); border-color: var(--border); }
+
+/* Two-pixel amber focus rings */
+html:root[data-theme="dark"] body :focus-visible,
+html:root[data-theme="dark"] body.guide-page :focus-visible,
+html:root[data-theme="dark"] body .topnav :is(a, .site-menu-button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-width: 2px;
+}
+html:root[data-theme="dark"] body .topnav :is(.site-menu-list a, .phone-list a):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+html:root[data-theme="dark"] body .topnav :is(.site-menu-list a, .phone-list a):focus-visible:hover {
+  outline-color: var(--ink);
+}
+html:root[data-theme="dark"] body .page :is(.chapter-link, .tool-card, .diy-card, .diy-teaser, .path, .product-card, .guide-path-card):is(:hover, :focus-within) :focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+/* Homepage cards: override the existing focused and hovered card rules. */
+html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:is(:focus-visible, :focus-within) { background: var(--surface-hover); color: var(--text-on-hover); border-color: var(--paper); }
+html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:is(:focus-visible, :focus-within) :is(.tag, .chapter-name, .chapter-line, .chapter-go, .arrow) { color: var(--ink); }
+html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:is(:focus-visible, :focus-within) .tag:not(.tag-free) { color: var(--tag-fg); background: var(--tag-bg); }
+html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:is(:focus-visible, :focus-within):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (hover: hover) {
+html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:hover { background: var(--surface-hover); color: var(--text-on-hover); border-color: var(--paper); }
+html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:hover :is(.tag, .chapter-name, .chapter-line, .chapter-go, .arrow) { color: var(--ink); }
+html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:hover .tag:not(.tag-free) { color: var(--tag-fg); background: var(--tag-bg); }
+}
+
+/* ---------- Shared theme toggle in desktop and phone menus ---------- */
+.theme-menu {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+[data-theme] .theme-menu { display: block; }
+@media (min-width: 601px) {
+  .site-menu-panel > .site-menu-group:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+  .site-menu-panel > .site-menu-group:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .site-menu-panel > .site-menu-group:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .site-menu-panel > .theme-menu { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+  .site-menu-panel {
+    grid-template-rows: auto auto auto;
+  }
+}
+@media (max-width: 600px) {
+  .topnav .phone-list > .theme-menu {
+    padding: 8px 0 10px;
+    margin: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+.topnav .theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--fg);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 600 16px/1.3 "Space Grotesk", Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+@media (min-width: 601px) {
+  .site-menu-panel .theme-toggle { width: auto; min-width: 180px; }
+}
+.topnav .theme-toggle:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+.theme-toggle-switch {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+.theme-toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.theme-toggle[aria-pressed="true"] .theme-toggle-switch::after { left: 19px; }
+[data-theme="light"] .topnav .theme-toggle:focus-visible,
+.topnav .theme-toggle:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: -3px;
+}
+[data-theme="dark"] .topnav .theme-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+[data-theme="dark"] .topnav .theme-toggle:hover:focus-visible {
+  outline-color: var(--focus);
+}
+@media (forced-colors: active) {
+  :root :focus-visible, :root .topnav .theme-toggle:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

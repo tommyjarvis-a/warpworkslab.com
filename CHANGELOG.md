@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.7 — 2026-12-30
+
+- Add a light and dark mode toggle to the desktop site menu and the phone menu.
+- Follow the visitor's system setting by default and save an explicit choice in local storage, applying it before the page is painted.
+- Update the dark theme to the brand kit's dark palette.
+- Make links in the site menu at least 44 px tall on touch devices.
+
 ## 0.6.6 — 2026-12-30
 
 - Give all homepage cards the same default style and highlight a card on hover or keyboard focus. Match the Shop's first product card to the other product cards.

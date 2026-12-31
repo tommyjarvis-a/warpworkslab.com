@@ -1,6 +1,6 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.6";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.7";
 /* Use a saved tool page or asset if the network has not responded by then. */
 const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Cached tool subresources wait less, so a slow page does not spend the full timeout twice. */
@@ -104,6 +104,8 @@ const PRECACHE = [
   "/assets/styles.css",
   "/assets/ia.css",
   "/assets/merch.css",
+  "/assets/theme.css",
+  "/assets/theme-init.js",
   "/assets/main.js",
   "/assets/nav.js",
   "/manifest.webmanifest",
