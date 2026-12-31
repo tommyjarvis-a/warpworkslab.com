@@ -1,8 +1,8 @@
 # Warp Works Lab
 
-Version **0.6.7**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
+Version **0.6.8**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
 
-Plain HTML, CSS, and JavaScript. No build step is needed to serve the published files. There are no analytics, cookies, or third-party requests. The site pages follow the visitor's dark-mode preference by default. The toggle in the site menu and phone menu switches between light and dark and saves that choice only in local storage under warpworkslab-theme; the tools use a light theme. Motion stops when reduced motion is requested.
+Plain HTML, CSS, and JavaScript. No build step is needed to serve the published files. There are no analytics, cookies, or third-party requests. The site pages follow the visitor's dark-mode preference by default. The Theme control in the site menu and phone menu offers System, Light and Dark. An explicit light or dark choice is saved only in local storage under warpworkslab-theme; choosing System removes that entry and follows the system setting; the tools use a light theme. Motion stops when reduced motion is requested.
 
 ## Pages
 

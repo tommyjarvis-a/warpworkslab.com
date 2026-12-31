@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.8 — 2026-12-30
+
+- List three upcoming engineering services: Custom part design, Rapid prototyping, and CNC and metal parts, with an email contact.
+- Replace the light and dark mode toggle with a Theme control offering System, Light and Dark in the desktop site menu and the phone menu. Choosing System follows the visitor's system setting again.
+- Make the old /tools/ address redirect correctly when offline.
+- Correct dark theme styles and tidy public file comments.
+
 ## 0.6.7 — 2026-12-30
 
 - Add a light and dark mode toggle to the desktop site menu and the phone menu.

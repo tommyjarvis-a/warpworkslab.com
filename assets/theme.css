@@ -1,6 +1,5 @@
-/* 0.6.7 theme toggle and dark theme.
-   Dark tokens copied from the brand kit: kit/web/theme-dark.css. */
-/* ---------- BEGIN dark theme tokens (Brand & Content) ---------- */
+/* Theme selection and dark theme. */
+/* ---------- BEGIN dark theme tokens ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #111111;              /* page, ink */
@@ -23,7 +22,7 @@
   --code-fg: #FFFFFF;         /* 15.5:1 on code-bg */
   --code-border: #707070;
   --theme-color: #111111;     /* <meta name="theme-color"> */
-  /* Existing site and guide names mapped to the Brand tokens. */
+  /* Existing site and guide names mapped to the dark theme tokens. */
   --subline: var(--muted);
   --line: var(--border);
   --panel-line: var(--border);
@@ -54,7 +53,7 @@
     --code-fg: #FFFFFF;         /* 15.5:1 on code-bg */
     --code-border: #707070;
     --theme-color: #111111;     /* <meta name="theme-color"> */
-    /* Existing site and guide names mapped to the Brand tokens. */
+    /* Existing site and guide names mapped to the dark theme tokens. */
     --subline: var(--muted);
     --line: var(--border);
     --panel-line: var(--border);
@@ -68,7 +67,10 @@
 :root[data-theme="light"] { color-scheme: light; }
 
 /* Dark component styles. theme-init.js resolves the visitor's choice or system default before paint. */
-html:root[data-theme="dark"] body *, P body *::before, P body *::after { box-shadow: none; text-shadow: none; }
+html:root[data-theme="dark"] body *, html:root[data-theme="dark"] body *::before, html:root[data-theme="dark"] body *::after { box-shadow: none; text-shadow: none; }
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) body *, html:root:not([data-theme="light"]) body *::before, html:root:not([data-theme="light"]) body *::after { box-shadow: none; text-shadow: none; }
+}
 html:root[data-theme="dark"] body img { filter: none; }
 
 /* Dividers and panels that remain ink. */
@@ -145,8 +147,13 @@ html:root[data-theme="dark"] #merch .merch-card:hover .arrow { color: var(--ink)
 
 }
 
-html:root[data-theme="dark"] .page .product-card-lead, P .page .product-card-lead:is(:hover, :focus-within) {
+html:root[data-theme="dark"] .page .product-card-lead, html:root[data-theme="dark"] .page .product-card-lead:is(:hover, :focus-within) {
   background: var(--ink); color: var(--paper); border: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) .page .product-card-lead, html:root:not([data-theme="light"]) .page .product-card-lead:is(:hover, :focus-within) {
+    background: var(--ink); color: var(--paper); border: 1px solid var(--border);
+  }
 }
 html:root[data-theme="dark"] .guide-page .guide-path-card.guide-path-main a {
   background: var(--primary-bg); color: var(--primary-fg);
@@ -249,21 +256,83 @@ html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:hover :i
 html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:hover .tag:not(.tag-free) { color: var(--tag-fg); background: var(--tag-bg); }
 }
 
-/* ---------- Shared theme toggle in desktop and phone menus ---------- */
+/* ---------- Engineering services ---------- */
+.engineering-services {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.eng .engineering-service-card h3 {
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+.eng .engineering-service-card > p.tag {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 14px;
+  color: var(--fg);
+}
+html:root[data-theme="dark"] .page .engineering-service-card {
+  background: var(--surface); color: var(--fg);
+}
+html:root[data-theme="dark"] .page .engineering-service-card > p.tag {
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+}
+.eng .eng-part > p.engineering-services-contact {
+  margin-top: 24px;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+.engineering-services-contact a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+@media (hover: hover) {
+  html:root[data-theme="light"] .page .engineering-service-card:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  html:root[data-theme="light"] .page .engineering-service-card:hover :is(h3, p) {
+    color: var(--paper);
+  }
+}
+@media (max-width: 1000px) {
+  .engineering-services { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .engineering-services { gap: 12px; }
+  .engineering-service-card { padding: 20px; }
+  .eng .engineering-service-card h3 { font-size: 23px; }
+}
+@media (max-width: 359px) {
+  .engineering-service-card { padding: 16px; }
+}
+
+/* ---------- Shared theme choice in desktop and phone menus ---------- */
 .theme-menu {
   display: none;
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
-[data-theme] .theme-menu { display: block; }
+[data-theme] .theme-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
 @media (min-width: 601px) {
   .site-menu-panel > .site-menu-group:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
   .site-menu-panel > .site-menu-group:nth-child(2) { grid-column: 2; grid-row: 1; }
   .site-menu-panel > .site-menu-group:nth-child(3) { grid-column: 2; grid-row: 2; }
   .site-menu-panel > .theme-menu { grid-column: 1 / -1; grid-row: 3; margin: 0; }
-  .site-menu-panel {
-    grid-template-rows: auto auto auto;
-  }
+  .site-menu-panel { grid-template-rows: auto auto auto; }
 }
 @media (max-width: 600px) {
   .topnav .phone-list > .theme-menu {
@@ -273,66 +342,83 @@ html:root[data-theme="dark"] body.home .chapters .chapter .chapter-link:hover .t
     border-bottom: 1px solid var(--line);
   }
 }
-.topnav .theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-width: 44px;
-  min-height: 44px;
-  margin: 0;
-  padding: 8px 10px;
-  border: 1px solid var(--fg);
+.theme-menu-label {
+  font: 600 14px/1.3 "Space Grotesk", Arial, sans-serif;
+  color: var(--fg);
+}
+.theme-options {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--control-border, var(--fg));
   border-radius: 2px;
   background: var(--bg);
+}
+.topnav .theme-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: 64px;
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
   color: var(--fg);
-  font: 600 16px/1.3 "Space Grotesk", Arial, sans-serif;
-  text-align: left;
+  font: 600 14px/1.2 "Space Grotesk", Arial, sans-serif;
+  text-align: center;
   cursor: pointer;
 }
-@media (min-width: 601px) {
-  .site-menu-panel .theme-toggle { width: auto; min-width: 180px; }
+.topnav .theme-option + .theme-option { border-left: 1px solid var(--control-border, var(--fg)); }
+.topnav .theme-option[aria-checked="true"] {
+  background: var(--fg);
+  color: var(--bg);
 }
-.topnav .theme-toggle:hover {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--ink);
+@media (hover: hover) {
+  .topnav .theme-option[aria-checked="false"]:hover {
+    background: var(--amber);
+    color: var(--ink);
+  }
 }
-.theme-toggle-switch {
-  position: relative;
-  flex: none;
-  width: 38px;
-  height: 22px;
-  border: 1px solid currentColor;
-  border-radius: 12px;
-  box-sizing: border-box;
+@media (max-width: 420px) {
+  .topnav .phone-list .theme-menu { gap: 6px 8px; }
+  .topnav .phone-list .theme-options { flex: 1 1 210px; }
+  .topnav .phone-list .theme-option { min-width: 44px; padding-inline: 6px; }
 }
-.theme-toggle-switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: currentColor;
+@media (pointer: coarse), (max-width: 600px) {
+  .topnav .theme-option {
+    min-width: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
 }
-.theme-toggle[aria-pressed="true"] .theme-toggle-switch::after { left: 19px; }
-[data-theme="light"] .topnav .theme-toggle:focus-visible,
-.topnav .theme-toggle:focus-visible {
+.topnav .theme-option:focus-visible,
+[data-theme] body .topnav .theme-option:focus-visible {
   outline: 3px solid var(--fg);
+  outline-offset: -4px;
+  z-index: 1;
+}
+[data-theme] body .topnav .theme-option[aria-checked="true"]:focus-visible {
+  outline-color: var(--bg);
+}
+[data-theme="dark"] body .topnav .theme-option[aria-checked="false"]:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: -3px;
 }
-[data-theme="dark"] .topnav .theme-toggle:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-[data-theme="dark"] .topnav .theme-toggle:hover:focus-visible {
-  outline-color: var(--focus);
-}
 @media (forced-colors: active) {
-  :root :focus-visible, :root .topnav .theme-toggle:focus-visible {
+  :root :focus-visible, :root .topnav .theme-option:focus-visible {
     outline: 2px solid Highlight;
+  }
+  [data-theme] body .topnav .theme-option[aria-checked="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  [data-theme] body .topnav .theme-option:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
   }
 }

@@ -30,12 +30,12 @@
   }
 
   function sync() {
-    var dark = current() === "dark";
-    var buttons = document.querySelectorAll("[data-theme-toggle]");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute("aria-pressed", dark ? "true" : "false");
-      var label = buttons[i].querySelector(".theme-toggle-label");
-      if (label) label.textContent = dark ? "Light mode" : "Dark mode";
+    var selected = choice || "system";
+    var radios = document.querySelectorAll("[data-theme-choice]");
+    for (var i = 0; i < radios.length; i++) {
+      var checked = radios[i].getAttribute("data-theme-choice") === selected;
+      radios[i].setAttribute("aria-checked", checked ? "true" : "false");
+      radios[i].setAttribute("tabindex", checked ? "0" : "-1");
     }
   }
 
@@ -74,18 +74,45 @@
   }
   document.addEventListener("DOMContentLoaded", ready);
 
-  document.addEventListener("click", function (event) {
-    var button = event.target.closest ? event.target.closest("[data-theme-toggle]") : null;
-    if (!button) return;
-    choice = current() === "dark" ? "light" : "dark";
+  function select(radio) {
+    var value = radio.getAttribute("data-theme-choice");
+    if (value !== "system" && !valid(value)) return;
+    choice = valid(value) ? value : null;
     try {
-      window.localStorage.setItem(key, choice);
+      if (choice) window.localStorage.setItem(key, choice);
+      else window.localStorage.removeItem(key);
       unsaved = false;
     } catch (error) {
       unsaved = true;
     }
     apply();
-    if (status) status.textContent = choice === "dark" ? "Dark mode is on." : "Light mode is on.";
+    if (status) {
+      var mode = current() === "dark" ? "Dark mode is on." : "Light mode is on.";
+      status.textContent = choice ? mode : "Theme follows the system setting. " + mode;
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var radio = event.target.closest ? event.target.closest("[data-theme-choice]") : null;
+    if (radio) select(radio);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    var radio = event.target.closest ? event.target.closest("[data-theme-choice]") : null;
+    if (!radio || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    var group = radio.closest('[role="radiogroup"]');
+    if (!group) return;
+    var radios = Array.prototype.slice.call(group.querySelectorAll("[data-theme-choice]"));
+    var index = radios.indexOf(radio);
+    var next;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % radios.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + radios.length) % radios.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = radios.length - 1;
+    else return;
+    event.preventDefault();
+    radios[next].focus();
+    select(radios[next]);
   });
 
   function followSystem() {

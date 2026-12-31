@@ -1,6 +1,6 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.7";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.8";
 /* Use a saved tool page or asset if the network has not responded by then. */
 const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Cached tool subresources wait less, so a slow page does not spend the full timeout twice. */
@@ -27,7 +27,7 @@ function clearToolPageFallback(client) {
 }
 /* Site pages. Each is cached on its own so an offline visit gets that page, not the homepage. */
 const PAGES = ["/", "/3d-printing/", "/engineering/", "/diy/", "/shop/", "/diy/esp32-rgb-bridge/",
-  "/engineering/esp32-rgb-bridge/",
+  "/engineering/esp32-rgb-bridge/", "/tools/",
   "/tools/pdf-3d-extractor/", "/tools/image-to-dxf/", "/tools/pdf-to-cgm/"];
 const GUIDE_ASSETS = [
   "/assets/guide-theme.css",

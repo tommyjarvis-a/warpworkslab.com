@@ -1,7 +1,5 @@
-/* Warp Works Lab tools theme v1. Draft for approval.
-   Load after existing styles. Map legacy tool variables to these tokens.
-   Copy the kit logos/favicons and fonts to the host; do not hotlink.
-   Requires a real Chakra Petch SemiBold 600 file. */
+/* Warp Works Lab guide and tool theme.
+   Load after existing styles. Map legacy tool variables to these tokens. */
 @font-face {
   font-family: "Chakra Petch";
   src: url("/assets/fonts/chakrapetch-semibold.woff2") format("woff2");
