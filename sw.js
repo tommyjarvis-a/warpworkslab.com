@@ -1,6 +1,6 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.5";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.6";
 /* Use a saved tool page or asset if the network has not responded by then. */
 const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Cached tool subresources wait less, so a slow page does not spend the full timeout twice. */
@@ -123,6 +123,10 @@ const PRECACHE = [
   "/icon-512.png",
   "/icon-maskable-512.png"
 ].concat(PAGES.filter(function (p) { return p !== "/"; })).concat(GUIDE_ASSETS).concat([
+  "/assets/engineering-esp32-rgb-bridge/board-flashing-mac-320.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-flashing-mac-480.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-flashing-mac-640.webp",
+  "/assets/engineering-esp32-rgb-bridge/board-flashing-mac-1600.webp",
   "/assets/engineering-esp32-rgb-bridge/board-installed-320.webp",
   "/assets/engineering-esp32-rgb-bridge/board-installed-480.webp",
   "/assets/engineering-esp32-rgb-bridge/board-installed-640.webp",

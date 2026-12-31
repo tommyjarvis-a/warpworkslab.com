@@ -1,6 +1,6 @@
 # Warp Works Lab
 
-Version **0.6.5**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
+Version **0.6.6**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
 
 Plain HTML, CSS, and JavaScript. No build step is needed to serve the published files. There are no analytics, cookies, or third-party requests. The site pages use a light theme and follow the visitor's dark-mode preference; the tools use a light theme. Motion stops when reduced motion is requested.
 

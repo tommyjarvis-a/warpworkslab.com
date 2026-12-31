@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="version" content="0.6.5">
+  <meta name="version" content="0.6.6">
   <meta name="referrer" content="no-referrer">
   <title>Warp Works Lab — Coming soon</title>
   <meta name="description" content="Design, engineering, and fabrication from Warp Works Lab. 3D-printed products and a 3D printing service coming soon.">
@@ -61,13 +61,42 @@
         <li><a href="/shop/">Shop</a></li>
       </ul>
     </div>
+    <div class="site-menu">
+      <button class="site-menu-button" type="button" aria-label="Site menu" aria-expanded="false" aria-controls="site-menu-panel"><span class="site-menu-dots" aria-hidden="true">⋯</span></button>
+      <div class="site-menu-panel" id="site-menu-panel" hidden>
+        <div class="site-menu-group">
+          <p class="site-menu-heading">Engineering</p>
+          <ul class="site-menu-list">
+            <li><a href="/engineering/#design-services">Services</a></li>
+            <li><a href="/engineering/#tools">Custom engineering tools</a></li>
+            <li><a href="/tools/pdf-3d-extractor/">3D PDF Extractor</a></li>
+            <li><a href="/tools/image-to-dxf/">Image to DXF</a></li>
+            <li><a href="/tools/pdf-to-cgm/">PDF to CGM</a></li>
+          </ul>
+        </div>
+        <div class="site-menu-group">
+          <p class="site-menu-heading">DIY guides</p>
+          <ul class="site-menu-list">
+            <li><a href="/diy/">All DIY guides</a></li>
+            <li><a href="/diy/esp32-rgb-bridge/">Wi-Fi bridge for Bluetooth RGB lights</a></li>
+          </ul>
+        </div>
+        <div class="site-menu-group">
+          <p class="site-menu-heading">Contact</p>
+          <ul class="site-menu-list">
+            <li><a href="mailto:hello@warpworkslab.com">hello@warpworkslab.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
     <details class="phone-menu">
       <summary><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
       <ul class="phone-list">
         <li><a class="phone-main" href="/3d-printing/">3D printing</a></li>
-        <li><a class="phone-main" href="/engineering/">Engineering</a></li>
-        <li><a class="phone-main" href="/diy/">DIY</a></li>
+        <li><a class="phone-main" href="/engineering/">Engineering</a><ul class="phone-sub"><li><a href="/engineering/#design-services">Services</a></li><li><a href="/engineering/#tools">Custom engineering tools</a></li><li><a href="/tools/pdf-3d-extractor/">3D PDF Extractor</a></li><li><a href="/tools/image-to-dxf/">Image to DXF</a></li><li><a href="/tools/pdf-to-cgm/">PDF to CGM</a></li></ul></li>
+        <li><a class="phone-main" href="/diy/">DIY</a><ul class="phone-sub"><li><a href="/diy/esp32-rgb-bridge/">Wi-Fi bridge for Bluetooth RGB lights</a></li></ul></li>
         <li><a class="phone-main" href="/shop/">Shop</a></li>
+        <li><a class="phone-main" href="mailto:hello@warpworkslab.com">Contact</a></li>
       </ul>
     </details>
     </div>
@@ -123,7 +152,7 @@
           <span class="chapter-line">Send a file, a sketch, or a broken part. We'll help design it, print it, and get it right.</span>
           <span class="chapter-go">See the service<span class="arrow" aria-hidden="true">→</span></span>
         </a></li>
-        <li class="chapter chapter-ink"><a class="chapter-link" href="/engineering/">
+        <li class="chapter"><a class="chapter-link" href="/engineering/">
           <span class="tag">Coming soon</span>
           <span class="chapter-name">Engineering &amp; Design</span>
           <span class="chapter-line">Get help designing a part, or try our custom CAD tools.</span>

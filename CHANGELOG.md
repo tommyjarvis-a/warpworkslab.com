@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.6 — 2026-12-30
+
+- Give all homepage cards the same default style and highlight a card on hover or keyboard focus. Match the Shop's first product card to the other product cards.
+- Enlarge and space out the main navigation links.
+- Center the homepage and shared inner pages within a 1440 px container on wide screens, and cap the hero logos.
+- Add an optional site menu with links to existing sections, services, tools, DIY guides and contact.
+- Add a photo of the ESP32-S3 board connected for flashing to the ESP32 build guide, available offline.
+- Place the homepage "In the lab" text beside the four section cards from 1200 px, with an amber divider below the hero.
+
 ## 0.6.5 — 2026-12-29
 
 ### Changed
