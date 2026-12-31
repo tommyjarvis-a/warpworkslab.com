@@ -1,6 +1,6 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.8";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.9";
 /* Use a saved tool page or asset if the network has not responded by then. */
 const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Cached tool subresources wait less, so a slow page does not spend the full timeout twice. */
@@ -111,6 +111,7 @@ const PRECACHE = [
   "/manifest.webmanifest",
   "/assets/brand/wordmark-ink.svg",
   "/assets/brand/wordmark-white.svg",
+  "/assets/brand/patch-tagline-ink.svg",
   "/assets/brand/patch-tagline-white.svg",
   "/assets/fonts/spacegrotesk.woff2",
   "/assets/fonts/orbitron.woff2",

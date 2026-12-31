@@ -40,8 +40,8 @@ html { scroll-padding-top: calc(var(--nav-h) + 12px); }
   white-space: nowrap;
   border-radius: 2px;
 }
-.nav-list a:hover { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: .45em; }
-.nav-list a[aria-current] { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: .45em; }
+.nav-list a:hover { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: var(--nav-underline-thickness, 3px); text-underline-offset: var(--nav-underline-offset, .45em); }
+.nav-list a[aria-current] { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: var(--nav-underline-thickness, 3px); text-underline-offset: var(--nav-underline-offset, .45em); }
 .topnav a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 
 /* Grouped navigation */
@@ -557,21 +557,12 @@ details[open] > summary .caret { transform: translateY(1px) rotate(225deg); }
     min-height: 44px;
     box-sizing: border-box;
     padding: 8px 14px;
-    border: 1px solid var(--fg);
-    border-radius: 2px;
-    color: var(--fg);
-    background: var(--bg);
     font: 600 16px/1.2 "Space Grotesk", Arial, sans-serif;
     cursor: pointer;
     list-style: none !important;
   }
   .phone-menu > summary::-webkit-details-marker { display: none; }
   .phone-menu > summary::marker { content: none; }
-  .topnav .phone-menu[open] > summary { background: var(--fg); color: var(--bg); }
-  .topnav .phone-menu > summary:focus-visible {
-    outline: 3px solid var(--fg);
-    outline-offset: 3px;
-  }
   .menu-icon { position: relative; display: block; width: 18px; height: 2px; background: currentColor; }
   .menu-icon::before, .menu-icon::after {
     content: "";
@@ -915,6 +906,7 @@ html[data-legal-review="on"] [data-legal-review]::before {
     flex: none;
     margin-left: auto;
   }
+  /* Colors and interactive states: assets/theme.css, desktop site menu button style. */
   .topnav .site-menu-button {
     display: inline-flex;
     align-items: center;
@@ -924,28 +916,10 @@ html[data-legal-review="on"] [data-legal-review]::before {
     min-height: 44px;
     box-sizing: border-box;
     padding: 0;
-    border: 1px solid var(--fg);
-    border-radius: 2px;
-    background: var(--fg);
-    color: var(--bg);
     font: 600 24px/1 "Space Grotesk", Arial, sans-serif;
     cursor: pointer;
   }
   .site-menu-dots { display: block; transform: translateY(-2px); }
-  .topnav .site-menu-button:hover {
-    background: var(--amber);
-    border-color: var(--amber);
-    color: var(--ink);
-  }
-  .topnav .site-menu-button[aria-expanded="true"] {
-    background: var(--bg);
-    border-color: var(--fg);
-    color: var(--fg);
-  }
-  .topnav .site-menu-button:focus-visible {
-    outline: 3px solid var(--fg);
-    outline-offset: 3px;
-  }
   .site-menu-panel {
     position: absolute;
     top: 100%;
@@ -1017,20 +991,6 @@ html[data-legal-review="on"] [data-legal-review]::before {
 }
 
 
-/* Filled menu buttons on desktop, tablet and phone. */
-@media (max-width: 600px) {
-  .topnav .phone-menu > summary {
-    background: var(--fg);
-    border-color: var(--fg);
-    color: var(--bg);
-  }
-  .topnav .phone-menu[open] > summary {
-    background: var(--bg);
-    border-color: var(--fg);
-    color: var(--fg);
-  }
-}
-
 /* Touch tablets need larger targets in the site menu. */
 @media (pointer: coarse) {
   .topnav .site-menu-list a {
@@ -1043,3 +1003,6 @@ html[data-legal-review="on"] [data-legal-review]::before {
     box-sizing: border-box;
   }
 }
+
+/* Programmatic focus on a section reached from a menu link. */
+[data-menu-target]:focus { outline: none; }

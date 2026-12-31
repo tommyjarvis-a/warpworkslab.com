@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.9 — 2026-12-30
+
+- Add a light version of the animated homepage artwork, with the ink circular patch on a white panel.
+- Switch the wordmark and patch images with the active theme in CSS on every site page.
+
+- Give the desktop and phone menu buttons a plain style with an amber underline on hover and when open.
+- Close the menus after following a link, including links to sections on the same page, and move focus to that section.
+
 ## 0.6.8 — 2026-12-30
 
 - List three upcoming engineering services: Custom part design, Rapid prototyping, and CNC and metal parts, with an email contact.

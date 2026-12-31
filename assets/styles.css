@@ -163,7 +163,7 @@ img { height: auto; }
   color: var(--subline);
 }
 
-/* The artwork panel is solid ink in both color schemes. */
+/* Light and dark artwork panel colors are set in theme.css. */
 .art {
   grid-column: 2;
   grid-row: 1 / 3;

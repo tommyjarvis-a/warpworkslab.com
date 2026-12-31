@@ -181,8 +181,7 @@ html:root[data-theme="dark"] body :is(.page, .topnav) a:hover:not(:is(.chapter-l
   color: var(--link-hover-fg);
   text-decoration-color: var(--link-hover-fg);
 }
-html:root[data-theme="dark"] .page .btn:hover,
-html:root[data-theme="dark"] body .topnav .site-menu-button:hover {
+html:root[data-theme="dark"] .page .btn:hover {
   background: var(--link-hover-bg); color: var(--link-hover-fg);
 }
 
@@ -230,7 +229,7 @@ html:root[data-theme="dark"] .topnav .phone-list { background: var(--bg); border
 /* Two-pixel amber focus rings */
 html:root[data-theme="dark"] body :focus-visible,
 html:root[data-theme="dark"] body.guide-page :focus-visible,
-html:root[data-theme="dark"] body .topnav :is(a, .site-menu-button):focus-visible {
+html:root[data-theme="dark"] body .topnav a:focus-visible {
   outline: 2px solid var(--focus);
   outline-width: 2px;
 }
@@ -422,3 +421,170 @@ html:root[data-theme="dark"] .page .engineering-service-card > p.tag {
     outline-offset: 1px;
   }
 }
+
+/* ---------- Logos follow the active site theme ---------- */
+html:root :is(.nav-brand, .brand-area, .patch-frame) > img.logo-ink { display: block; }
+html:root :is(.nav-brand, .brand-area, .patch-frame) > img.logo-white { display: none; }
+html:root[data-theme="dark"] :is(.nav-brand, .brand-area, .patch-frame) > img.logo-ink { display: none; }
+html:root[data-theme="dark"] :is(.nav-brand, .brand-area, .patch-frame) > img.logo-white { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) :is(.nav-brand, .brand-area, .patch-frame) > img.logo-ink { display: none; }
+  html:root:not([data-theme="light"]) :is(.nav-brand, .brand-area, .patch-frame) > img.logo-white { display: block; }
+}
+
+/* ---------- Light hero colors ---------- */
+:root {
+  --hero-light-bg: #FFFFFF;
+  --hero-light-panel-line: rgba(17, 17, 17, .16);
+  --hero-light-scanline: rgba(17, 17, 17, .08);
+  --hero-light-ring: rgba(17, 17, 17, .4);
+  --hero-light-arc: #FFB020;
+  --hero-light-dot: #FFB020;
+  --hero-light-dot-outline: #111111;
+  --hero-light-wipe: #FFFFFF;
+  --hero-light-scan-beam: rgba(17, 17, 17, .8);
+}
+:root[data-theme="light"] .home .art {
+  --panel-line: var(--hero-light-panel-line);
+  background: var(--hero-light-bg);
+}
+:root[data-theme="light"] .home .art .scanlines {
+  background: repeating-linear-gradient(to bottom, var(--hero-light-scanline) 0 2px, transparent 2px 12px);
+}
+:root[data-theme="light"] .home .art .ring-stroke circle {
+  stroke: var(--hero-light-ring);
+  stroke-width: 1.5px;
+}
+:root[data-theme="light"] .home .art .amber-orbit::before {
+  border-top-color: var(--hero-light-arc);
+  border-right-color: var(--hero-light-arc);
+}
+:root[data-theme="light"] .home .art .amber-orbit span {
+  background: var(--hero-light-dot);
+  outline: 1px solid var(--hero-light-dot-outline);
+}
+:root[data-theme="light"] .home .art .wipe span { background: var(--hero-light-wipe); }
+:root[data-theme="light"] .home .art .scan-beam { border-top-color: var(--hero-light-scan-beam); }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .home .art {
+    --panel-line: var(--hero-light-panel-line);
+    background: var(--hero-light-bg);
+  }
+  :root:not([data-theme]) .home .art .scanlines {
+    background: repeating-linear-gradient(to bottom, var(--hero-light-scanline) 0 2px, transparent 2px 12px);
+  }
+  :root:not([data-theme]) .home .art .ring-stroke circle {
+    stroke: var(--hero-light-ring);
+    stroke-width: 1.5px;
+  }
+  :root:not([data-theme]) .home .art .amber-orbit::before {
+    border-top-color: var(--hero-light-arc);
+    border-right-color: var(--hero-light-arc);
+  }
+  :root:not([data-theme]) .home .art .amber-orbit span {
+    background: var(--hero-light-dot);
+    outline: 1px solid var(--hero-light-dot-outline);
+  }
+  :root:not([data-theme]) .home .art .wipe span { background: var(--hero-light-wipe); }
+  :root:not([data-theme]) .home .art .scan-beam { border-top-color: var(--hero-light-scan-beam); }
+}
+
+/* Menu and navigation underlines share thickness and offset. */
+:root {
+  --nav-underline-thickness: 3px;
+  --nav-underline-offset: .45em;
+}
+
+/* ---------- BEGIN desktop site menu button style ---------- */
+@media (min-width: 601px) {
+  html:root body .topnav .site-menu-button {
+    position: relative;
+    background: transparent;
+    border: 0;
+    border-radius: 2px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  html:root body .topnav .site-menu-button::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: calc(50% + 6px + var(--nav-underline-offset));
+    height: var(--nav-underline-thickness);
+    background: var(--amber);
+    opacity: 0;
+    pointer-events: none;
+    font-size: 1.25rem;
+  }
+  html:root body .topnav .site-menu-button:hover::after,
+  html:root body .topnav .site-menu-button[aria-expanded="true"]::after {
+    opacity: 1;
+  }
+  html:root body .topnav .site-menu-button:focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 2px;
+  }
+  html:root body .topnav .site-menu-panel {
+    --border: var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  html:root[data-theme="dark"] body .topnav .site-menu-panel { --border: #707070; }
+  @media (prefers-color-scheme: dark) {
+    html:root:not([data-theme="light"]) body .topnav .site-menu-panel { --border: #707070; }
+  }
+}
+@media (forced-colors: active) {
+  html:root body .topnav .site-menu-button:focus-visible { outline-color: Highlight; }
+  html:root body .topnav .site-menu-button::after { background: Highlight; }
+}
+/* ---------- END desktop site menu button style ---------- */
+
+/* ---------- BEGIN phone Menu button style ---------- */
+@media (max-width: 600px) {
+  html:root body .topnav .phone-menu > summary {
+    position: relative;
+    background: transparent;
+    border: 0;
+    border-radius: 2px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  html:root body .topnav .phone-menu > summary::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: calc(50% + 5px + var(--nav-underline-offset));
+    height: var(--nav-underline-thickness);
+    background: var(--amber);
+    opacity: 0;
+    pointer-events: none;
+  }
+  html:root body .topnav .phone-menu > summary:hover::after,
+  html:root body .topnav .phone-menu[open] > summary::after {
+    opacity: 1;
+  }
+  html:root body .topnav .phone-menu > summary:focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 2px;
+  }
+  html:root body .topnav .phone-menu > .phone-list {
+    --border: var(--line);
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  html:root[data-theme="dark"] body .topnav .phone-menu > .phone-list { --border: #707070; }
+  @media (prefers-color-scheme: dark) {
+    html:root:not([data-theme="light"]) body .topnav .phone-menu > .phone-list { --border: #707070; }
+  }
+}
+@media (forced-colors: active) {
+  html:root body .topnav .phone-menu > summary:focus-visible { outline-color: Highlight; }
+  html:root body .topnav .phone-menu > summary::after { background: Highlight; }
+}
+/* ---------- END phone Menu button style ---------- */

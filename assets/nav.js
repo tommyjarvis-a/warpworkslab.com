@@ -59,3 +59,49 @@
     setOpen(false, false);
   });
 })();
+
+/* Close either menu when one of its links is activated. */
+(function () {
+  "use strict";
+  var menus = [
+    { panel: document.querySelector("#site-menu-panel"), trigger: document.querySelector(".site-menu-button"), phone: false },
+    { panel: document.querySelector("details.phone-menu"), trigger: document.querySelector("details.phone-menu > summary"), phone: true }
+  ];
+  menus.forEach(function (item) {
+    if (!item.panel || !item.trigger) return;
+    item.panel.addEventListener("click", function (event) {
+      var link = event.target.closest ? event.target.closest("a[href]") : null;
+      if (!link || !item.panel.contains(link)) return;
+      if (item.phone) item.panel.open = false;
+      else {
+        item.panel.hidden = true;
+        item.trigger.setAttribute("aria-expanded", "false");
+      }
+
+      var url = new URL(link.href, window.location.href);
+      var samePage = url.origin === window.location.origin &&
+        url.pathname === window.location.pathname && url.search === window.location.search;
+      var modified = event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || (link.target && link.target !== "_self") || link.hasAttribute("download");
+      var target = null;
+      if (samePage && !modified && url.hash.length > 1) {
+        var id = url.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (error) { /* Use the literal fragment. */ }
+        target = document.getElementById(id);
+      }
+
+      if (target) {
+        /* Let the browser finish following the link, then move focus into the section. */
+        window.setTimeout(function () {
+          if (!target.hasAttribute("tabindex")) {
+            target.setAttribute("tabindex", "-1");
+            target.setAttribute("data-menu-target", "");
+          }
+          target.focus({ preventScroll: true });
+        }, 0);
+      } else {
+        item.trigger.focus({ preventScroll: true });
+      }
+    });
+  });
+})();

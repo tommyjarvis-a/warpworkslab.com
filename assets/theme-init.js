@@ -21,14 +21,6 @@
     return choice || (system.matches ? "dark" : "light");
   }
 
-  function logos() {
-    var sources = document.querySelectorAll('picture > source[srcset="/assets/brand/wordmark-white.svg"]');
-    for (var i = 0; i < sources.length; i++) {
-      var media = choice ? (choice === "dark" ? "all" : "not all") : "(prefers-color-scheme: dark)";
-      if (sources[i].getAttribute("media") !== media) sources[i].setAttribute("media", media);
-    }
-  }
-
   function sync() {
     var selected = choice || "system";
     var radios = document.querySelectorAll("[data-theme-choice]");
@@ -50,21 +42,14 @@
     }
     var scheme = document.querySelector('meta[name="color-scheme"]');
     if (scheme) scheme.setAttribute("content", theme);
-    logos();
     sync();
   }
 
   read();
   apply();
 
-  /* Mutation callbacks run before rendering, so logos match the theme on first paint. */
-  var observer = new MutationObserver(function () { logos(); });
-  observer.observe(root, { childList: true, subtree: true });
-
   var status = null;
   function ready() {
-    observer.disconnect();
-    logos();
     sync();
     status = document.createElement("span");
     status.className = "sr-only";
