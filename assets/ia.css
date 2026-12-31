@@ -982,3 +982,9 @@ h1.guide-heading .guide-title-icon { flex: 0 0 auto; width: 1.4em; height: 1.4em
   /* Let each row fit its content when the DIY card shows a full-width cover. */
   .chapter-list:has(.chapter-cover) { grid-auto-rows: auto; }
 }
+
+/* 3D printing and Engineering category covers */
+.category-cover { display: block; min-width: 0; max-width: 100%; }
+.category-cover img { width: 100%; height: auto; box-sizing: border-box; border: 1px solid rgba(128, 128, 128, .45); border-radius: 2px; object-fit: cover; object-position: center; }
+.category-cover-card img { aspect-ratio: 1600 / 714; }
+.chapter-cover .category-cover { margin-bottom: 22px; flex: none; }

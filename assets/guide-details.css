@@ -1,0 +1,89 @@
+/* ESP32 guide: expandable Details and muted notes. */
+.guide-page {
+  --guide-detail-border: #707070;   /* light: 4.9:1 on paper */
+  --guide-detail-accent: #8A5A00;   /* amber-family, dark enough for light backgrounds */
+  --guide-note-rule: #707070;
+}
+:root[data-theme="dark"] .guide-page {
+  --guide-detail-border: #707070;   /* paper 40%, 3.9:1 on ink */
+  --guide-detail-accent: #FFB020;
+  --guide-note-rule: #707070;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .guide-page {
+    --guide-detail-border: #707070;
+    --guide-detail-accent: #FFB020;
+    --guide-note-rule: #707070;
+  }
+}
+
+/* Action line of a numbered step */
+.guide-page .guide-actions > li > .guide-action { margin: 0; }
+
+/* Expandable Details */
+.guide-page .guide-details {
+  margin: 8px 0 0;
+  border-left: 2px solid var(--guide-detail-border);
+  padding-left: 12px;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.5rem;
+}
+.guide-page .guide-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.guide-page .guide-details > summary::-webkit-details-marker { display: none; }
+.guide-page .guide-details > summary::marker { content: ""; }
+.guide-page .guide-details > summary::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.guide-page .guide-details[open] > summary::before { transform: translateY(-3px) rotate(45deg); }
+.guide-page .guide-details[open] > summary { color: var(--fg); }
+.guide-page .guide-details[open] { border-left-color: var(--guide-detail-accent); }
+.guide-page .guide-details > summary:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: .25em; }
+.guide-page .guide-details > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.guide-page .guide-details-body { padding: 4px 0 6px; }
+.guide-page .guide-details-body > :last-child { margin-bottom: 0; }
+.guide-page .guide-details-body p,
+.guide-page .guide-details-body li { font-size: .9375rem; line-height: 1.5rem; color: var(--muted); }
+.guide-page .guide-details-body p { margin: 0 0 10px; }
+.guide-page .guide-details-body ul { margin: 0 0 10px; padding-left: 1.25em; }
+.guide-page .guide-details-body li + li { margin-top: 6px; }
+.guide-page .guide-details-body pre { margin: 10px 0; font-size: .8125rem; }
+
+/* Muted one-line note */
+.guide-page .guide-note {
+  margin: 8px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--guide-note-rule);
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.5rem;
+}
+.guide-page .guide-prose .guide-note,
+.guide-page .guide-note { font-size: .9375rem; line-height: 1.5rem; }
+
+/* Keep collapsed details open when printing */
+@media print {
+  .guide-page .guide-details > .guide-details-body { display: block; }
+}
+
+@media (forced-colors: active) {
+  .guide-page .guide-details, .guide-page .guide-note { border-left-color: CanvasText; }
+  .guide-page .guide-details[open] { border-left-color: Highlight; }
+  .guide-page .guide-details > summary:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}

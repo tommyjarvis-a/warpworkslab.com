@@ -1,6 +1,6 @@
 /* Change the cache revision whenever published assets change. */
 const CACHE_PREFIX = "warpworkslab-";
-const CACHE_NAME = CACHE_PREFIX + "v0.6.10";
+const CACHE_NAME = CACHE_PREFIX + "v0.6.11";
 /* Use a saved tool page or asset if the network has not responded by then. */
 const TOOL_NETWORK_TIMEOUT_MS = 4000;
 /* Cached tool subresources wait less, so a slow page does not spend the full timeout twice. */
@@ -31,6 +31,7 @@ const PAGES = ["/", "/3d-printing/", "/engineering/", "/diy/", "/shop/", "/diy/e
   "/tools/pdf-3d-extractor/", "/tools/image-to-dxf/", "/tools/pdf-to-cgm/"];
 const GUIDE_ASSETS = [
   "/assets/guide-theme.css",
+  "/assets/guide-details.css",
   "/assets/fonts/chakrapetch-semibold.woff2",
   "/assets/brand/header-lockup-ink.svg",
   "/assets/brand/header-lockup-white.svg"
@@ -145,7 +146,19 @@ const PRECACHE = [
   "/assets/covers/esp32/esp32-icon-light.svg",
   "/assets/covers/esp32/esp32-icon-dark.svg",
   "/assets/covers/esp32/esp32-cover-card-light-640.webp",
-  "/assets/covers/esp32/esp32-cover-card-dark-640.webp"
+  "/assets/covers/esp32/esp32-cover-card-dark-640.webp",
+  "/assets/covers/3dprinting/3dprinting-icon-light.svg",
+  "/assets/covers/3dprinting/3dprinting-cover-card-light-640.webp",
+  "/assets/covers/3dprinting/3dprinting-icon-dark.svg",
+  "/assets/covers/3dprinting/3dprinting-cover-card-dark-640.webp",
+  "/assets/covers/engineering/engineering-icon-light.svg",
+  "/assets/covers/engineering/engineering-cover-card-light-640.webp",
+  "/assets/covers/engineering/engineering-icon-dark.svg",
+  "/assets/covers/engineering/engineering-cover-card-dark-640.webp",
+  "/assets/covers/shop/shop-icon-light.svg",
+  "/assets/covers/shop/shop-cover-card-light-640.webp",
+  "/assets/covers/shop/shop-icon-dark.svg",
+  "/assets/covers/shop/shop-cover-card-dark-640.webp"
 ]).concat(TOOL_SHELL);
 
 function pageKey(pathname) {
@@ -398,7 +411,7 @@ self.addEventListener("fetch", function (event) {
   }
 
   // Precache one size of each shared cover; use it offline for other sizes.
-  const cover = url.pathname.match(/^\/assets\/covers\/esp32\/(esp32-cover-card-(?:light|dark))-(?:320|480|640|1600)\.webp$/);
+  const cover = url.pathname.match(/^\/assets\/covers\/(esp32|3dprinting|engineering|shop)\/((?:esp32|3dprinting|engineering|shop)-cover-card-(?:light|dark))-(?:320|480|640|1600)\.webp$/);
   if (cover) {
     event.respondWith((async function () {
       const cache = await caches.open(CACHE_NAME);
@@ -407,10 +420,10 @@ self.addEventListener("fetch", function (event) {
       try {
         const response = await fetch(request);
         if (response.ok) return response;
-        const fallback = await cache.match("/assets/covers/esp32/" + cover[1] + "-640.webp");
+        const fallback = await cache.match("/assets/covers/" + cover[1] + "/" + cover[2] + "-640.webp");
         return fallback || response;
       } catch (error) {
-        const fallback = await cache.match("/assets/covers/esp32/" + cover[1] + "-640.webp");
+        const fallback = await cache.match("/assets/covers/" + cover[1] + "/" + cover[2] + "-640.webp");
         if (fallback) return fallback;
         throw error;
       }

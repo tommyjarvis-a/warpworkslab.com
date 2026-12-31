@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/guide-theme.css">
   <link rel="stylesheet" href="/assets/ia.css">
   <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/guide-details.css">
   <script src="/assets/main.js" defer></script>
 </head>
 <body class="guide-page ww-theme inner-page opt-b">
@@ -106,7 +107,7 @@
                 <p class="guide-credit">By Steven Moran · Warp Works Lab</p>
                 <div class="guide-prose guide-lead">
                   <p>A free guide to building an always-on ESP32-S3 bridge that puts Bluetooth RGB lights on your network.</p>
-                  <p>My outdoor Ecoeve lights are the 200 ft kit: two 100 ft strands with 36 lights each. Their MELK Bluetooth controller came with the Lotus Lamp X app, which I used on my phone. I wanted my own colors and patterns, plus a schedule that didn't depend on my phone or computer.</p>
+                  <p>My outdoor lights are the <a href="https://www.amazon.com/dp/B0H683CWCW" rel="noopener noreferrer">Ecoeve ECO-W 199 ft kit</a>. The Ecoeve ECO-W kit came with a remote. To get more out of it I had to download the Lotus Lamp X app, and it was still very limited. That's why I built this.</p>
                 </div>
               </div>
 <div class="guide-paths" id="article-paths">
@@ -147,17 +148,22 @@
             <div class="guide-story">
               <div class="guide-content guide-prose">
                 <h2>Why I built the bridge</h2>
-                <p>I started with a control app on my Mac. Bluetooth was flaky, and when the Mac slept the connection dropped and stayed down. I added a keep-awake option and a reconnect after waking, but closing the lid still put the Mac to sleep.</p>
-                <p>Now an always-on ESP32-S3 talks to the same controller over Bluetooth Low Energy (BLE) and serves a control page I can open in a browser.</p>
+                <p>I first ran the lights from an app on my Mac, but the Bluetooth link dropped whenever the Mac slept, so I moved control to an always-on ESP32-S3 with a control page I can open in any browser.</p>
               </div>
               <div class="guide-content guide-prose">
                 <h2>What I ran into</h2>
                 <ul class="guide-list">
-                  <li><strong>The controller's name.</strong> Mine advertises as "MELK-OF21" with a few extra characters after it. My first version looked for an exact "MELK-OF21" match and skipped it. The connection itself was fine.</li>
-                  <li><strong>Dropped connections.</strong> Bluetooth still drops now and then, and the board reconnects on its own. I added a connection log to see when and why it dropped. The log is kept in memory and clears on restart.</li>
-                  <li><strong>Colors.</strong> Colors on screen don't map directly to the LEDs. The Mac color picker gave me a slightly mixed red, which looked pastel on these lights. Pure colors work best, so I added swatches and a Vivid setting that strengthens mixed colors.</li>
-                  <li><strong>IoT networks.</strong> The board works fine on an IoT network because it talks to the lights over Bluetooth. Your phone or Home Assistant just needs to reach the board.</li>
+                  <li><strong>The controller's name.</strong> Mine advertises as "MELK-OF21" with a few extra characters after it.</li>
+                  <li><strong>Dropped connections.</strong> Bluetooth still drops now and then, and the board reconnects on its own.</li>
+                  <li><strong>Colors.</strong> Pure colors work best on these lights.</li>
+                  <li><strong>IoT networks.</strong> The board works fine on an IoT network.</li>
                 </ul>
+                <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><ul class="guide-list">
+                    <li><strong>The controller's name.</strong> My first version looked for an exact "MELK-OF21" match and skipped it. The connection itself was fine.</li>
+                    <li><strong>Dropped connections.</strong> I added a connection log to see when and why it dropped. The log is kept in memory and clears on restart.</li>
+                    <li><strong>Colors.</strong> Colors on screen don't map directly to the LEDs. The Mac color picker gave me a slightly mixed red, which looked pastel on these lights. So I added swatches and a Vivid setting that strengthens mixed colors.</li>
+                    <li><strong>IoT networks.</strong> The board talks to the lights over Bluetooth. Your phone or Home Assistant just needs to reach the board.</li>
+                  </ul></div></details>
               </div>
             </div>
           </div>
@@ -178,20 +184,25 @@
                 <li>Over-the-air updates for the firmware and web page, plus HTTP endpoints for Home Assistant.</li>
                 <li>A phone layout and a desktop layout.</li>
               </ul>
-              <p>I've updated mine over the air with the web updater, using the earlier firmware. Home Assistant works over HTTP, but I've only lightly tested it.</p>
-              <p>The updated firmware adds sign-in with an API token, a password for OTA updates, and a page for pairing the light controller. These are new, and I haven't tested them on hardware yet.</p>
+              <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>I've updated mine over the air with the web updater, using the earlier firmware. Home Assistant works over HTTP, but I've only lightly tested it.</p>
+              <p>The updated firmware adds sign-in with an API token, a password for OTA updates, and a page for pairing the light controller. These are new, and I haven't tested them on hardware yet.</p></div></details>
 
               <h3 class="guide-limits-heading">Limits</h3>
               <ul class="guide-list">
-                <li>This build is for the MELK-OF21 controller that came with my Ecoeve lights. I haven't tested it with any other controller. Other MELK-family controllers may use different commands, so treat anything else as unknown.</li>
+                <li>Built for the MELK-OF21 controller that came with my Ecoeve lights. Treat any other controller as unknown.</li>
                 <li>Each board controls one controller. Close the lights' phone app first so the board can connect.</li>
                 <li>The board needs constant power and must stay within Bluetooth range of the controller.</li>
                 <li>Patterns repeat along the whole run; there are no independent zones.</li>
-                <li>The lights don't report their state; the page shows the last power command queued by the board. If you use the remote or the original app, the page can be out of date.</li>
-                <li>The bridge doesn't reproduce the audio syncing in Lotus Lamp X.</li>
-                <li>The board needs 2.4 GHz Wi-Fi to join your network. Schedules wait until the board has synced its clock over the internet. Set the time zone for these schedules in step 3.</li>
+                <li>The page can be out of date if you use the remote or the original app.</li>
+                <li>No audio syncing like in Lotus Lamp X.</li>
+                <li>Needs 2.4 GHz Wi-Fi. Schedules need the clock synced and your time zone set (step 3).</li>
                 <li>This is a DIY build, not a certified product. It requires you to sign in, but it uses plain HTTP, so follow the <a class="guide-security-link" href="#security">Security</a> section above.</li>
               </ul>
+              <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><ul class="guide-list">
+                  <li>I haven't tested it with any other controller. Other MELK-family controllers may use different commands.</li>
+                  <li>The lights don't report their state; the page shows the last power command queued by the board.</li>
+                  <li>Schedules wait until the board has synced its clock over the internet.</li>
+                </ul></div></details>
             </div>
           </div>
         </section>
@@ -240,9 +251,9 @@
                     <td role="cell">The project uses the Arduino framework.</td>
                   </tr>
                   <tr role="row">
-                    <th scope="row" role="rowheader">MELK-OF21 RGB controller and lights (Ecoeve)</th>
+                    <th scope="row" role="rowheader">MELK-OF21 RGB controller and <a href="https://www.amazon.com/dp/B0H683CWCW" rel="noopener noreferrer">Ecoeve ECO-W 199 ft kit</a></th>
                     <td role="cell"><strong>Required</strong></td>
-                    <td role="cell">n/a</td>
+                    <td role="cell"><a href="https://www.amazon.com/dp/B0H683CWCW" rel="noopener noreferrer">View on Amazon</a></td>
                     <td role="cell">Use the lights' own controller and power supply.</td>
                   </tr>
                 </tbody>
@@ -293,7 +304,11 @@
                 </li>
                 <li id="step-wiring" class="guide-prose">
                   <h3>Wiring</h3>
-                  <p>Nothing connects the board to the lights; leave them on their stock controller and power supply. Plug the board into a 5V USB charger and keep it somewhere dry. Mine hangs bare off its USB cable in the basement, on the other side of the wall from the light controller, and Bluetooth reaches through the wall fine. It isn't in a case yet. I plan to design one.</p>
+                  <ul class="guide-list">
+                    <li>Leave the lights on their stock controller and power supply. Nothing connects the board to them.</li>
+                    <li>Plug the board into a 5V USB charger and keep it somewhere dry.</li>
+                  </ul>
+                  <p class="guide-note">Mine hangs bare off its USB cable in the basement, on the other side of the wall from the light controller, and Bluetooth reaches through the wall fine. It isn't in a case yet. I plan to design one.</p>
 
                   <figure class="guide-photo guide-photo-real guide-photo-portrait">
                   <img src="/assets/engineering-esp32-rgb-bridge/board-usb-power-640.webp" srcset="/assets/engineering-esp32-rgb-bridge/board-usb-power-320.webp 320w, /assets/engineering-esp32-rgb-bridge/board-usb-power-480.webp 480w, /assets/engineering-esp32-rgb-bridge/board-usb-power-640.webp 640w, /assets/engineering-esp32-rgb-bridge/board-usb-power-900.webp 900w" sizes="(max-width: 760px) calc(100vw - 32px), 480px" width="900" height="944" alt="The ESP32-S3 board on USB power" loading="lazy" decoding="async">
@@ -307,46 +322,71 @@
                 <li id="step-flashing" class="guide-prose">
                   <h3>Configure and flash the firmware</h3>
                   <h4>Configure the firmware</h4>
-                  <ol class="guide-substeps" start="1">
+                  <ol class="guide-substeps guide-actions" start="1">
                     <li>Install VS Code and PlatformIO IDE.</li>
-                    <li>Open the project folder containing <code>platformio.ini</code>. Copy <code>include/secrets.example.h</code> to <code>include/secrets.h</code> and set these three values. The build stops if any of them is missing, left as its placeholder, or the wrong length. It also stops if the API token or update password contains a character that isn't allowed.<ul class="guide-list guide-nested"><li><code>AP_PASSWORD</code>: 8 to 63 characters. This is the password for the board's own access point.</li><li><code>BRIDGE_API_TOKEN</code>: 16 to 64 characters. You'll use this to sign in and to connect Home Assistant.</li><li><code>BRIDGE_OTA_PASSWORD</code>: 12 to 64 characters. You'll use this for wireless updates.</li></ul><p>The API token and update password can use only <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, and <code>.</code>, <code>_</code>, <code>~</code>, or <code>-</code>. Run this command once for each value to generate two different random ones:</p><pre class="guide-code"><code>python3 -c "import secrets; print(secrets.token_urlsafe(24))"</code></pre><p>Keep this file private.</p></li>
-                    <li>In the same file, set <code>BRIDGE_TZ_POSIX</code> to your time zone. The default is UTC, and the example file lists other time zones. Change <code>BRIDGE_TZ_NAME</code> to match. If you want schedules based on sunrise or sunset, set your location there too, or later in the Routines tab.</li>
-                    <li>Optionally, add your home Wi-Fi details with <code>HOME_WIFI_SSID</code> and <code>HOME_WIFI_PASSWORD</code>, or leave them empty and enter them on the web page.</li>
+                    <li><p class="guide-action">Copy <code>include/secrets.example.h</code> to <code>include/secrets.h</code> and set the three passwords and tokens.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Open the project folder containing <code>platformio.ini</code>. The build stops if any of the three values is missing, left as its placeholder, or the wrong length. It also stops if the API token or update password contains a character that isn't allowed.</p><ul class="guide-list guide-nested"><li><code>AP_PASSWORD</code>: 8 to 63 characters. This is the password for the board's own access point.</li><li><code>BRIDGE_API_TOKEN</code>: 16 to 64 characters. You'll use this to sign in and to connect Home Assistant.</li><li><code>BRIDGE_OTA_PASSWORD</code>: 12 to 64 characters. You'll use this for wireless updates.</li></ul><p>The API token and update password can use only <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, and <code>.</code>, <code>_</code>, <code>~</code>, or <code>-</code>. Run this command once for each value to generate two different random ones:</p><pre class="guide-code"><code>python3 -c "import secrets; print(secrets.token_urlsafe(24))"</code></pre><p>Keep this file private.</p></div></details>
+                    </li>
+                    <li><p class="guide-action">Set your time zone in the same file.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Set <code>BRIDGE_TZ_POSIX</code> to your time zone. The default is UTC, and the example file lists other time zones. Change <code>BRIDGE_TZ_NAME</code> to match. If you want schedules based on sunrise or sunset, set your location there too, or later in the Routines tab.</p></div></details>
+                    </li>
+                    <li><p class="guide-action">Optionally, add your home Wi-Fi details to the same file.</p>
+                      <p class="guide-note">Use <code>HOME_WIFI_SSID</code> and <code>HOME_WIFI_PASSWORD</code>, or leave them empty and enter them on the web page.</p>
+                    </li>
                   </ol>
                   <h4>Flash the firmware with PlatformIO</h4>
-                  <ol class="guide-substeps" start="5">
-                    <li>Select the <code>esp32-s3-devkitc-1</code> environment (Arduino framework). Open a terminal in the project folder and run <code>pio run</code> to build the firmware.</li>
-                    <li>Connect the board with the USB-A to USB-C data cable, or the Anker USB-C to USB-C cable for a USB-C computer. Use the port labeled USB (the right-hand socket next to RESET), choose its serial port if PlatformIO doesn't pick the right one, and run <code>pio run -t upload</code>.
+                  <ol class="guide-substeps guide-actions" start="5">
+                    <li><p class="guide-action">Build the firmware.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Select the <code>esp32-s3-devkitc-1</code> environment (Arduino framework). Open a terminal in the project folder and run <code>pio run</code> to build the firmware.</p></div></details>
+                    </li>
+                    <li><p class="guide-action">Connect the board by USB and upload the firmware.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Connect the board with the USB-A to USB-C data cable, or the Anker USB-C to USB-C cable for a USB-C computer. Use the port labeled USB (the right-hand socket next to RESET), choose its serial port if PlatformIO doesn't pick the right one, and run <code>pio run -t upload</code>.</p></div></details>
                       <figure class="guide-photo guide-photo-real">
                       <img src="/assets/engineering-esp32-rgb-bridge/board-flashing-mac-640.webp" srcset="/assets/engineering-esp32-rgb-bridge/board-flashing-mac-320.webp 320w, /assets/engineering-esp32-rgb-bridge/board-flashing-mac-480.webp 480w, /assets/engineering-esp32-rgb-bridge/board-flashing-mac-640.webp 640w, /assets/engineering-esp32-rgb-bridge/board-flashing-mac-1600.webp 1600w" sizes="(max-width: 760px) calc(100vw - 32px), 68ch" width="1600" height="1191" alt="ESP32-S3 dev board on a wooden desk, connected by a white USB-C cable to a laptop, with its blue LED lit" loading="lazy" decoding="async">
                       <figcaption>Mine on a USB-C cable to my laptop for the first flash.</figcaption>
                       </figure>
                     </li>
-                    <li>On the first install, upload the web files too: run <code>pio run -t uploadfs</code>. A new board needs both uploads. This command replaces the whole filesystem, including saved settings, routines, and schedules, so only use it for the first install or when you mean to erase those files.</li>
-                    <li>For later over-the-air (OTA) updates, run <code>pio run</code>, sign in to the board's page, and enter your <code>BRIDGE_OTA_PASSWORD</code> in <strong>Update password</strong> under Extra. Then upload the new firmware <code>.bin</code>. Web page updates go through the same page and need the same password. OTA only works when the board is on your home network. USB remains available for recovery.</li>
+                    <li><p class="guide-action">On the first install, upload the web files too.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Run <code>pio run -t uploadfs</code>. A new board needs both uploads. This command replaces the whole filesystem, including saved settings, routines, and schedules, so only use it for the first install or when you mean to erase those files.</p></div></details>
+                    </li>
+                    <li><p class="guide-action">For later updates, use over-the-air (OTA) updates from the board's page.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Run <code>pio run</code>, sign in to the board's page, and enter your <code>BRIDGE_OTA_PASSWORD</code> in <strong>Update password</strong> under Extra. Then upload the new firmware <code>.bin</code>. Web page updates go through the same page and need the same password. OTA only works when the board is on your home network. USB remains available for recovery.</p></div></details>
+                    </li>
                   </ol>
                 </li>
                 <li id="step-first-setup" class="guide-prose">
                   <h3>First setup</h3>
-                  <ol class="guide-substeps" start="9">
-                    <li>If you put your home Wi-Fi details in <code>secrets.h</code>, the board connects to that network on startup, and its access point turns off 60 seconds later. Skip to step 12 and open <code>rgb-lights.local</code> in that case. Otherwise, connect your phone or computer to the board's own access point using the password you set.</li>
-                    <li>Open the board's address in a browser and sign in with the <code>BRIDGE_API_TOKEN</code> you set. The board's access point stays on as long as the board hasn't joined a home network, so you can use it this way for manual control.</li>
-                    <li>To join your home Wi-Fi, add <code>/wifi</code> to the board's address, enter your network details, and choose Save and connect. Once the board connects, the page shows its new address and <code>rgb-lights.local</code>. Note these down. The setup access point stays on for 60 seconds and then turns off.</li>
-                    <li>Rejoin your home network on your phone or computer and open the new address shown on the setup page, or open <code>http://rgb-lights.local/</code>, and sign in. If neither opens, connect the board to your computer over USB and run <code>pio device monitor</code>. Restart the board to see its address printed over serial.</li>
+                  <ol class="guide-substeps guide-actions" start="9">
+                    <li><p class="guide-action">Power the board and connect to it.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>If you put your home Wi-Fi details in <code>secrets.h</code>, the board connects to that network on startup, and its access point turns off 60 seconds later. Skip to step 12 and open <code>rgb-lights.local</code> in that case. Otherwise, connect your phone or computer to the board's own access point using the password you set.</p></div></details>
+                    </li>
+                    <li><p class="guide-action">Open the board's page and sign in with your <code>BRIDGE_API_TOKEN</code>.</p>
+                      <p class="guide-note">The board's access point stays on as long as the board hasn't joined a home network, so you can use it this way for manual control.</p>
+                    </li>
+                    <li><p class="guide-action">Join your home Wi-Fi from the <code>/wifi</code> page.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Add <code>/wifi</code> to the board's address, enter your network details, and choose Save and connect. Once the board connects, the page shows its new address and <code>rgb-lights.local</code>. Note these down. The setup access point stays on for 60 seconds and then turns off.</p></div></details>
+                    </li>
+                    <li><p class="guide-action">Rejoin your home network and open the board's page.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>On your phone or computer, open the new address shown on the setup page, or open <code>http://rgb-lights.local/</code>, and sign in. If neither opens, connect the board to your computer over USB and run <code>pio device monitor</code>. Restart the board to see its address printed over serial.</p></div></details>
+                    </li>
                   </ol>
                 </li>
                 <li id="step-connect-lights" class="guide-prose">
                   <h3>Connecting to the lights</h3>
-                  <ol class="guide-substeps" start="13">
-                    <li>Power on the lights and close the original app completely. Open the board's address followed by <code>/pair</code>, or use the link to it under Extra. Choose <strong>Scan for controllers</strong>, then choose <strong>Use this controller</strong> next to yours. The board saves your choice and reconnects to that controller after a restart.</li>
-                    <li>The board picks a controller in this order: the one saved on <code>/pair</code>, then the optional <code>CONTROLLER_BLE_ADDRESS</code> in <code>secrets.h</code>, then the controller it found earlier since it last started, and finally a search for a name starting with MELK-OF21. To change controllers, scan again on <code>/pair</code>, or choose <strong>Forget saved controller</strong>. If the board can't find the lights, check the connection log under Extra.</li>
+                  <ol class="guide-substeps guide-actions" start="13">
+                    <li><p class="guide-action">Pair the board with your light controller on the <code>/pair</code> page.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Power on the lights and close the original app completely. Open the board's address followed by <code>/pair</code>, or use the link to it under Extra. Choose <strong>Scan for controllers</strong>, then choose <strong>Use this controller</strong> next to yours. The board saves your choice and reconnects to that controller after a restart.</p></div></details>
+                    </li>
+                    <li><p class="guide-action">To change controllers, scan again on <code>/pair</code>.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>The board picks a controller in this order: the one saved on <code>/pair</code>, then the optional <code>CONTROLLER_BLE_ADDRESS</code> in <code>secrets.h</code>, then the controller it found earlier since it last started, and finally a search for a name starting with MELK-OF21. To change controllers, scan again on <code>/pair</code>, or choose <strong>Forget saved controller</strong>. If the board can't find the lights, check the connection log under Extra.</p></div></details>
+                    </li>
                   </ol>
                 </li>
                 <li id="step-home-assistant" class="guide-prose">
                   <h3>Home Assistant</h3>
-                  <ol class="guide-substeps" start="15">
-                      <li>
-                    <p>Add REST commands to Home Assistant that send JSON POST requests to the board's address. Every request needs the header <code>Authorization: Bearer YOUR_API_TOKEN</code>, with <code>YOUR_API_TOKEN</code> replaced by your <code>BRIDGE_API_TOKEN</code>. For example, this command turns the lights on:</p>
+                  <ol class="guide-substeps guide-actions" start="15">
+                    <li><p class="guide-action">Add REST commands that send requests to the board with your API token.</p>
+                      <details class="guide-details"><summary>Details</summary><div class="guide-details-body"><p>Add REST commands to Home Assistant that send JSON POST requests to the board's address. Every request needs the header <code>Authorization: Bearer YOUR_API_TOKEN</code>, with <code>YOUR_API_TOKEN</code> replaced by your <code>BRIDGE_API_TOKEN</code>. For example, this command turns the lights on:</p>
                     <pre><code>rest_command:
     rgb_lights_on:
       url: "http://&lt;board-address&gt;/api/power"
@@ -355,7 +395,7 @@
       headers:
         Authorization: "Bearer YOUR_API_TOKEN"
       payload: '{"on": true}'</code></pre>
-                    <p>Use similar commands for color, brightness, and routines in a template light or your automations. Run Home Assistant on the local network where it can reach the board.</p>
+                    <p>Use similar commands for color, brightness, and routines in a template light or your automations. Run Home Assistant on the local network where it can reach the board.</p></div></details>
                     </li>
                   </ol>
                 </li>

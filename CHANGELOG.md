@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.11 — 2026-12-30
+
+- Add light and dark shipping box covers to the homepage Shop card and a matching icon beside the Shop page heading, and credit the cover artwork.
+- Add light and dark covers to the homepage 3D printing and Engineering cards, and matching icons beside those category pages' headings.
+- Shorten the ESP32 build guide to one action line per step, with additional instructions in expandable Details sections that work without JavaScript.
+- Link to the Ecoeve ECO-W 199 ft light kit in the guide and shorten the explanation of why the bridge was built.
+- Use the same plain Theme options in the phone Menu and the desktop site menu, with an amber underline for selected, hovered and focused options. The phone Theme control stays at the top of the open menu.
+- Update the offline cache to 0.6.11.
+
 ## 0.6.10 — 2026-12-30
 
 - Night photo moved from the DIY cards into the guide only.

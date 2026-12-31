@@ -614,3 +614,115 @@ html:root[data-theme="dark"] .esp32-cover > img.esp32-cover-dark { display: bloc
   html:root body .topnav .phone-menu > summary::after { background: Highlight; }
 }
 /* ---------- END phone Menu button style ---------- */
+
+/* ---------- Shared plain theme options: desktop and phone ---------- */
+html:root [data-theme] .theme-menu,
+html:root[data-theme] .topnav .theme-menu {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+html:root[data-theme] .topnav .theme-menu .theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2px;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+html:root[data-theme] body .topnav .theme-option,
+html:root[data-theme] body .topnav .theme-option + .theme-option {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+html:root[data-theme] body .topnav .theme-option::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: var(--nav-underline-thickness, 3px);
+  background: var(--amber);
+  opacity: 0;
+  pointer-events: none;
+}
+html:root[data-theme] body .topnav .theme-option[aria-checked="true"]::after,
+html:root[data-theme] body .topnav .theme-option:focus::after,
+html:root[data-theme] body .topnav .theme-option:focus-visible::after {
+  opacity: 1;
+}
+html:root[data-theme] body .topnav .theme-option:focus,
+html:root[data-theme] body .topnav .theme-option:focus-visible,
+html:root[data-theme] body .topnav .theme-option[aria-checked]:focus-visible {
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html:root[data-theme] body .topnav .theme-option:hover::after {
+    opacity: 1;
+  }
+}
+@media (max-width: 600px) {
+  html:root[data-theme] .topnav .phone-list > .theme-menu {
+    position: sticky;
+    top: -4px;
+    z-index: 2;
+    background: var(--bg);
+    justify-content: space-between;
+    padding: 8px 0 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  html:root[data-theme] .topnav .phone-list .theme-menu .theme-options {
+    flex: 1 1 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 359px) {
+  html:root[data-theme] .topnav .phone-list > .theme-menu { gap: 6px; }
+  html:root[data-theme] body .topnav .phone-list .theme-option { padding-inline: 4px; }
+  html:root[data-theme] body .topnav .phone-list .theme-option::after { left: 6px; right: 6px; }
+}
+@media (forced-colors: active) {
+  html:root[data-theme] body .topnav .theme-option[aria-checked="true"],
+  html:root[data-theme] body .topnav .theme-option:focus-visible {
+    forced-color-adjust: auto;
+    background: transparent;
+    color: CanvasText;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  html:root[data-theme] body .topnav .theme-option[aria-checked="true"]::after,
+  html:root[data-theme] body .topnav .theme-option:hover::after,
+  html:root[data-theme] body .topnav .theme-option:focus::after {
+    background: Highlight;
+  }
+}
+
+/* ---------- Category covers follow the active site theme ---------- */
+html:root .category-cover > img.category-cover-light { display: block; }
+html:root .category-cover > img.category-cover-dark { display: none; }
+html:root[data-theme="dark"] .category-cover > img.category-cover-light { display: none; }
+html:root[data-theme="dark"] .category-cover > img.category-cover-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) .category-cover > img.category-cover-light { display: none; }
+  html:root:not([data-theme="light"]) .category-cover > img.category-cover-dark { display: block; }
+}
+html:root .page-head h1.guide-heading .guide-icon-light { display: block; }
+html:root .page-head h1.guide-heading .guide-icon-dark { display: none; }
+html:root[data-theme="dark"] .page-head h1.guide-heading .guide-icon-light { display: none; }
+html:root[data-theme="dark"] .page-head h1.guide-heading .guide-icon-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) .page-head h1.guide-heading .guide-icon-light { display: none; }
+  html:root:not([data-theme="light"]) .page-head h1.guide-heading .guide-icon-dark { display: block; }
+}

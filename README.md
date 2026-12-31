@@ -1,8 +1,8 @@
 # Warp Works Lab
 
-Version **0.6.10**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
+Version **0.6.11**. The static website for Warp Works Lab, published at **https://warpworkslab.com**. Tagline: **BUILD · CREATE · MAKE**.
 
-Plain HTML, CSS, and JavaScript. No build step is needed to serve the published files. There are no analytics, cookies, or third-party requests. The site pages follow the visitor's dark-mode preference by default. The Theme control in the site menu and phone menu offers System, Light and Dark. An explicit light or dark choice is saved only in local storage under warpworkslab-theme; choosing System removes that entry and follows the system setting; the tools use a light theme. The homepage artwork and its full-width extension follow the active light or dark theme. The homepage DIY card and the ESP32 card on the DIY page use the same light and dark ESP32 cover illustration as the ESP32 guide. Motion stops when reduced motion is requested.
+Plain HTML, CSS, and JavaScript. No build step is needed to serve the published files. There are no analytics, cookies, or third-party requests. The site pages follow the visitor's dark-mode preference by default. The Theme control in the site menu and phone menu offers System, Light and Dark. Both menus share the same saved choice and plain styling, with an amber underline on the selected, hovered or focused option. The phone Theme control stays at the top of the open menu, and choosing a theme leaves the menu open. An explicit light or dark choice is saved only in local storage under warpworkslab-theme; choosing System removes that entry and follows the system setting; the tools use a light theme. The homepage artwork and its full-width extension follow the active light or dark theme. The homepage DIY card and the ESP32 card on the DIY page use the same light and dark ESP32 cover illustration as the ESP32 guide. Motion stops when reduced motion is requested.
 
 ## Pages
 
@@ -35,6 +35,8 @@ The build guide is under DIY at /diy/esp32-rgb-bridge/ and is listed in the site
 The night photo of the RGB lights appears only in the body of this guide, below the two build options. All four sizes are precached for offline use.
 
 All ESP32 guides share the cover illustrations in /assets/covers/esp32/. The guide title has a decorative SVG icon to its left, esp32-icon-{light,dark}.svg. The icon stays to the left of the title at every width. To replace the artwork, replace these SVG files under the same names. Cards use esp32-cover-card-{light,dark}-{320,480,640,1600}.webp (1600:714). Paired images follow the site theme. Both card images in each pair have the same alt text, while the decorative title icons have empty alt text; only the visible image is displayed. The service worker precaches both title icons and the 640 px card images, and uses the 640 px card images offline when another size is unavailable.
+
+The homepage 3D printing, Engineering and Shop cards use /assets/covers/3dprinting/, /assets/covers/engineering/ and /assets/covers/shop/, with the same sizes and light and dark behavior as the ESP32 covers. Each category page has its matching decorative SVG icon beside the main heading.
 
 The ESP32 guide links to the public firmware repository at https://github.com/tommyjarvis-a/esp32-rgb-bridge (html attribute data-firmware-repo="on").
 
